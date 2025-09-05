@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+            table
+            {
+                border-collapse: collapse;
+                width: 100%;
+                font-size: 12px;
+               
+            }
+            th
+            {
+                font-family: Arial, Helvetica, sans-serif;
+
+            }
+            td
+            {
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            tbody
+            {
+                counter-reset: rowNumber;
+            }
+            tbody tr
+            {
+                counter-increment: rowNumber;
+            }
+            tbody tr td:first-child::before
+            {
+                content: counter(rowNumber);
+            }
+
+        </style>
+    </head>
+    <h1>Student Grading Report</h1>
+    <body>
+        <table border="1">
+        <tr>
+            <th rowspan="2">No.</th>
+            <th rowspan="2">Name</th>
+            <th rowspan="2">Course</th>
+            <th>Q</th>
+            <th rowspan="2">%</th>
+            <th>Reqt</th>
+            <th rowspan="2">%</th>
+            <th>PExam</th>
+            <th rowspan="2">%</th>
+            <th>Prelim</th>
+            <th>Q</th>
+            <th rowspan="2">%</th>
+            <th>Reqt</th>
+            <th rowspan="2">%</th>
+            <th>MExam</th>
+            <th rowspan="2">%</th>
+            <th rowspan="2">TMGR</th>
+            <th>Midterm</th>
+            <th>Q</th>
+            <th rowspan="2">%</th>
+            <th>Reqt</th>
+            <th rowspan="2">%</th>
+            <th>FExam</th>
+            <th rowspan="2">%</th>
+            <th rowspan="2">TFGR</th>
+            <th>Final</th>
+            <th>Num</th>
+            <th rowspan="2">Remarks</th>
+        </tr>
+        <tr>
+            <th>100</th>
+            <th>100</th>
+            <th>100</th>
+            <th>Grade</th>
+            <th>50</th>
+            <th>100</th>
+            <th>70</th>
+            <th>Grade</th>
+            <th>50</th>
+            <th>100</th>
+            <th>60</th>
+            <th>Grade</th>
+            <th>Equiv</th>
+       
+        </tr>        
+        <tbody>
+        <tr>
+            <td></td>
+            <td>Cabading, Alexander Jr. C</td>
+            <td>BSIT</td>
+            <td rowspan="17"></td>
+            <td>40</td>
+            <td rowspan="17"></td>
+            <td>40</td>
+            <td rowspan="17"></td>
+            <td>40</td>
+            <td>40</td>
+            <td rowspan="17"></td>
+            <td>40</td>
+            <td rowspan="17"></td>
+            <td>40</td>
+            <td rowspan="17"></td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td rowspan="17"></td>
+            <td>40</td>
+            <td rowspan="17"></td>
+            <td>40</td>
+            <td rowspan="17"></td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>           
+                    
+        </tr>       
+        <tr>
+            <td></td>
+            <td>Cabay, Jhonard M.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>        
+                
+        </tr>
+        <tr>
+            <td></td>
+            <td>Capin, Carl Bryan</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Caramat, Mark Ariane C.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+        
+        </tr>
+        <tr>
+            <td></td>
+            <td>Carub, Ma. Teresa C.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Costales, Janella B.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Dangpalew, Kenneth James B.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Daus, Tristan T.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Daus, Troy T.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Dizon, Christian Joseph N.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Eugenio, Darell S.</td>
+            <td>BSIT</td>
+           <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Franco, Johnnes Rodmar S.</td>
+            <td>BSIT</td>
+           <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Jorge, Kevin Kyle B.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Mangili, Genisis P.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Manzano, Trisha</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Martinez, Francisco P.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>
+            
+        </tr>
+        <tr>
+            <td></td>
+            <td>Mijares, Philip Lance B.</td>
+            <td>BSIT</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>40</td>
+            <td>5.00</td>
+            <td>Failed</td>                                
+        </tr>
+        </tbody>
+
+            </table>
+            
+        </body>
+        </html>
+        
