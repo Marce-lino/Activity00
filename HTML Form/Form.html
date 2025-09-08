@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms</title>
+</head>
+<body>
+    <h1>Forms - Student</h1>
+    <table border="1">
+        <tr>
+            <th>Id</th>
+            <td><input type="text" id="id" name="id" placeholder="input id"></td>
+        </tr>
+        <tr>
+            <th>Name</th>
+            <td><input type="text" id="name" name="name" placeholder="input name"></td>
+        </tr>
+        <tr>
+            <th>Birthday</th>
+            <td><input type="date" id="birthday" name="birthday" placeholder="input Birthday"></td>
+        </tr>
+        <tr>
+            <th>Course</th>
+            <td><select name="course" id="course">
+                <option value="BSIT" title="Bachelor of Science in Information Technology">BSIT</option>
+                <option value="BSCS">BSCS</option>
+                <option value="BSBA">BSBA</option>
+                <option value="BSED" title="Bachelor in Secondary Education">BSED</option>
+                <option value="BEED" title="Bachelor in Elementary Education">BEED</option>
+            </select></td>
+        </tr>
+        <tr>
+            <th>Address</th>
+            <td><input type="text" id="address" name="address" placeholder="input address"></td>
+        </tr>
+        <tr>
+            <th></th>
+            <td><input type="button" onclick="functionSubmit()" id="submit" name="submit" value="Submit"></td>
+        </tr>
+    </table>
+
+    <div id="outputArea"></div>
+    <script>
+        function functionSubmit() {
+            let id = document.getElementById("id").value;
+            let name = document.getElementById("name").value;
+            let birthday = document.getElementById("birthday").value;
+            let course = document.getElementById("course").value;
+            let address = document.getElementById("address").value;
+            document.getElementById("outputArea").innerHTML = "<h2>Submitted Information</h2>" +
+                "<p><strong>ID:</strong> " + id + "</p>" +
+                "<p><strong>Name:</strong> " + name + "</p>" +
+                "<p><strong>Birthday:</strong> " + birthday + "</p>" +
+                "<p><strong>Course:</strong> " + course + "</p>" +
+                "<p><strong>Address:</strong> " + address + "</p>";
+                //show output in table format
+               document.getElementById("outputArea").innerHTML +=  "<table border='1'>" +
+                 "<tr>"+
+                    "<th>ID</th>" +
+                    "<th>Name</th>" +
+                    "<th>Birthday</th>"+ 
+                    "<th>Course</th>"+
+                    "<th>Address</th>"+
+                  "</tr>" +
+                  "<tr>" +
+                    "<td>" + id + "</td>"+
+                    "<td>" + name + "</td>"+
+                    "<td>" + birthday + "</td>"+
+                    "<td>" + course + "</td>"+
+                    "<td>" + address + "</td>" +
+                    "</tr>" +
+                 "</table>";
+                 
+                 document.getElementById("outputArea").innerHTML += `
+                   <br>
+                 <table border='1'>
+                      <tr>
+                          <th>Id</th>
+                          <td>${id}</td> 
+                      </tr>
+                        <tr>
+                            <th>Name</th>
+                            <td>${name}</td>
+                        </tr>
+                        <tr>
+                            <th>Birthday</th>
+                            <td>${birthday}</td>
+                        </tr>
+                        <tr>
+                            <th>Course</th>
+                            <td>${course}</td>  
+                        </tr>
+                        <tr>
+                            <th>Address</th>
+                            <td>${address}</td>
+                        </tr>
+                   </table>
+            
+                 `;
+        }
+    </script>
+</body>
+</html>
