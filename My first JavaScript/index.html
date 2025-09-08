@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align: center;">
+
+<h1>My First JavaScript</h1>
+
+<p id="mission" hidden>A 21st Century University transforming <br>
+    a global network of learners for enlightenment, <br>
+    leadership, and human service.</p>
+
+<p id="vision" hidden>Aldersgate College was established to develop <br>
+    the power of reason, to liberate people from ignorance, <br>
+    penury, and hopelessness, and to empower them to commence <br>
+    their own journey for social and economic transformation <br>
+    and spiritual salvation.
+</p>
+
+<pre id="goals" hidden>
+1. Educate individuals to think and act as ethical leaders who are spiritually
+ awakened morally upright and responsible citizens in the global community.
+
+2. Inculcate critical and innovative thinking, technological fluency, 
+multicultural skills, and responsible citizenship within the global community.
+
+3. Deliver affordable, flexible, and collaborative educational programs using
+ systems and resources that comply with international standards of quality,
+  professional licensure, and practice.
+
+4. Offer career pathways and migration channels through a network of transnational
+ institutions, professional guilds, and accrediting agencies.
+</pre>
+
+<script>
+function Mission() 
+{
+  document.getElementById("mission").style.fontSize = "25px"; 
+  document.getElementById("mission").style.color = "white";
+  document.getElementById("mission").style.backgroundColor = "red";        
+  mission.hidden = false;
+}
+function Vision() 
+{
+  document.getElementById("vision").style.fontSize = "25px"; 
+  document.getElementById("vision").style.color = "white";
+  document.getElementById("vision").style.backgroundColor = "green"; 
+  vision.hidden = false;       
+}
+function Goals() 
+{
+  document.getElementById("goals").style.fontSize = "25px"; 
+  document.getElementById("goals").style.color = "white";
+  document.getElementById("goals").style.backgroundColor = "blue";     
+  goals.hidden = false;   
+}
+</script>
+
+<button type="button" onclick="Mission()">Mission</button>
+<button type="button" onclick="Vision()">Vision</button>
+<button type="button" onclick="Goals()">Goals and Objectives</button>
+
+</body>
+</html>
+
