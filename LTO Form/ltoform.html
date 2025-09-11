@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTO Form</title>
+
+    <style>
+        h2
+        {
+            text-align: center;
+            font-family: arial;
+        }
+        table
+        {
+            font-family: arial;
+            border-collapse: collapse;
+            margin: auto; 
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>REPUBLIC OF THE PHILIPPINES <br>
+        DEPARTMENT OF TRANSPORTATION <br>
+        LAND TRANSPORTATION OFFICE </h2>
+
+    <table border="3">
+                <tr>
+                    <th colspan="9" style="background-color: darkblue; color: white;">
+                            APLICATION FOT <br>
+                            STUDENT DRIVER'S PERMIT / DRIVERS LICENSE / CONDUCTORS'S LICENSE(APL)
+                    </th>
+                </tr>
+                <tr>
+                    <th colspan="2">
+                         INSTRUCTIONS
+                    </th> 
+                    <td colspan="2">1. ACCOMPLISH THE FORM COMPLETELY <br>
+                        2. PRINT DATA LEGIBLY IN CAPITAL LETTERS</td>
+                    <td colspan="5">3. SUBMIT THIS FORM TO THE CSR/EVALUATOR TOGETHER <br>
+                        WITH THE REQUIRED SUPPORTING DUCUMENTS</td>
+                </tr>
+                <tr>
+                    <th colspan="9" style="background-color: darkblue; color: darkblue;" >x</th>
+                </tr>
+                <tr>
+                    <th colspan="9" style="text-align: left;">
+                        <label for="name">Name: <input type="text" id="name" name="name" placeholder="(Family N, First N, Middle N)"></label>
+                    </th>
+                </tr>
+                <tr>
+                    <th colspan="3"  style="text-align: left;"> 
+                        <label for="address">PRESENT ADDRESS: <input type="text" id="address" name="address" placeholder="(No.,Street,City/Municipality,Province)">
+                    </th>
+                    <th colspan="2" style="text-align: left;">
+                        <label for="no">TEL.NO. / CP NO. <input type="text" id="no" name="no" placeholder="(Input No.)"></label>
+                    </th>
+                    <th colspan="4" style="text-align: left;">
+                        <label for="tin">TIN: <input type="text" id="tin" name="tin" placeholder="(Input Tin)"></label>
+                        </th>
+                </tr>
+                <tr>
+                    <th style="text-align: left;">
+                        <label for="nat">NATIONALITY:<input type="text" id="nat" name="NATIONALITY" placeholder="(Input NATIONALITY)"></label>  
+                    </th>
+                    <th colspan="" style="text-align: left;">
+                        SEX: <br>
+                        <input type="radio" id="lalaki" name="status" placeholder="M"><label for="lalaki">Male</label> <br>
+                        <input type="radio" id="babai" name="status" placeholder="F"><label for="babai">Female</label>
+                    </th>
+                    <th colspan="" style="text-align: left;">                    
+                        <label for="bday">BIRTH DATE: <input type="date" id="bday" name="bday" max=""></label>
+                    </th>                   
+                    <th style="text-align: left;">
+                         <label for="taas">HEIGHT: <input type="text" id="tass" name="tass" placeholder="(Input HEIGHT(cm))"></label>
+                    </th>
+                    <th style="text-align: left;">
+                        <label for="bigat">WEIGHT: <input type="text" id="bigat" name="bigat" placeholder="(Input WEIGHT(kg))"></label>
+                    </th>
+                    <th colspan="4" style="text-align: left;">
+                        <label for="lnum">LICENSE NUMBER: <input type="text" id="lnum" name="lnum" placeholder="(Input LN)"></label>
+                    </th>
+                </tr>
+                <tr>
+                    <th colspan="4" style="background-color: darkblue; color: white;">CIVIL STATUS(CS)</th>
+                    <th  colspan="5" , rowspan="2" style="text-align: left;">
+                        <label for="bplace"> BIRTHPLACE:<input type="text" id="bplace" name="BIRTHPLACE" placeholder="(City,Municipality,Province)"></label>
+                    </th>                </tr>
+                <tr>
+                    <td colspan="4" style="text-align: center;">
+                        <input type="radio" id="single" name="status" placeholder="single"><label for="single">Single</label>
+                        <input type="radio" id="married" name="status" placeholder="married"><label for="married">Married</label>
+                        <input type="radio" id="widowed" name="status" placeholder="widowed"><label for="widowed">Widowed</label> 
+                        <input type="radio" id="separeted" name="status" placeholder="separeted"><label for="separeted">Sepereted</label>
+                    </td>
+                    
+                   
+                    
+
+                </tr> 
+                <tr>
+                    <th colspan="" style="background-color: darkblue; color: white;">LICENSE CLASSIFICATION <br>
+                         APPLIED FOR (LCA)
+                    </th>
+                    <th colspan="2" style="background-color: darkblue; color: white;">DRIVING SKILL ACQUIRED FROM (FOR DL APPLICANTS ONLY)</th>
+                    <th colspan="" style="background-color: darkblue; color: white;">HIGHEST EDUCATIONAL <br>
+                        ATTAINMENT (EA)
+                    </th>
+                    <th colspan="5" style="text-align: left;">
+                          <label for="fname">FATHER'S NAME:<input type="text" id="fname" name="FATHER'S NAME" placeholder="(Family Name,First Name,Middle Name)"></label>
+                        
+                    </th>
+                </tr>
+                <tr>
+                    <td rowspan="3">
+                        <input type="radio" id="sp" name="lca" placeholder="sp"><label for="sp">STUDENT-DRIVER'S PERMIT (SP)</label> <br>
+                        <input type="radio" id="dl1" name="lca" placeholder="dl1"><label for="dl1">DRIVER'S LICENSE (DL)</label> <br>
+                        <input type="radio" id="cl" name="lca" placeholder="cl"><label for="cl">3 CONDUCTOR'S LICENSCE (CL)</label>     
+                    </td>
+                    <td colspan="2", rowspan="3">
+                        <input type="radio" id="a" name="dl2" placeholder="a"><label for="a">DRIVING SCHOOL</label> <br>
+                        <label for="name1">INSTRUCTOR:<input type="text" id="name1" name="Name" placeholder="(NAME)"></label> <br>
+                        <input type="radio" id="b" name="dl2" placeholder="b"><label for="b">PRIVATE LICENSED PERSON with DL NO. NAME</label> <br>
+                        <label for="name2">INSTRUCTOR:<input type="text" id="name2" name="Name" placeholder="(DL NO., NAME)"></label> <br>
+                        <input type="radio" id="c" name="dl2" placeholder="c"><label for="c">3 CONDUCTOR'S LICENSCE (CL)</label> <br>
+                         <label for="name3">INSTRUCTOR:<input type="text" id="name3" name="Name" placeholder="(NAME)"></label>
+                    </td>
+                    <td rowspan="3">
+                        <input type="checkbox" id="post" name="EA" placeholder="post"><label for="post">POSTGRADUATE</label><br>
+                        <input type="checkbox" id="col" name="EA" placeholder="col"><label for="col">COLLAGE</label><br>
+                        <input type="checkbox" id="high" name="EA" placeholder="high"><label for="high">HIGSCHOOL</label><br>
+                        <input type="checkbox" id="elem" name="EA" placeholder="elem"><label for="elem">ELEMENTARY</label>
+                    </td>
+                    <th colspan="5" style="text-align: left;">                      
+                        <label for="mname">MOTHER'S NAME:<input type="text" id="mname" name="MOTHER'S NAME" placeholder="(Family Name,First Name,Middle Name)"></label>  
+                    </th>       
+                    <tr>
+                        <th colspan="5" style="text-align: left;">
+                            <label for="sname">SPOUSE NAME:<input type="text" id="sname" name="SPOUSE NAME" placeholder="(Family Name,First Name,Middle Name)"></label>  
+  
+                        </th>
+                    </tr>
+                    <tr>
+                        <th colspan="4" style="text-align: left;">
+                            <label for="ebname">EMPLOYER'S BUSINESS NAME:<input type="text" id="ebname" name="EMPLOYER'S BUSINESS NAME" placeholder="(Input Campany Name)"></label>  
+
+                        </th>
+                        <th colspan="2" style="text-align: left;">
+                            <label for="tel">TEL NO. :<input type="text" id="tel" name="TEL NO." placeholder="(TEL NO.)"></label>  
+
+                        </th>
+                    </tr>
+                </tr>
+                <tr>
+                    <td>BLOOD TYPE:
+                        <select name="blodtype" id="course">
+                            <option placeholder="A" title="a">A</option>
+                            <option placeholder="B" title="b">B</option>
+                            <option placeholder="O" title="o">O</option>
+                            <option placeholder="AB" title="ab">AB</option>
+                        </select>
+                    </td>
+                    <td colspan="3">
+                        ORGAN DONOR: <br>
+                        <input type="radio" id="y" name="TOA" placeholder="y"><label for="y">YES</label>
+                        <input type="radio" id="n" name="TOA" placeholder="n"><label for="n">NO</label><br>
+                        <input type="checkbox" id="all" name="TOA" placeholder="all"><label for="all">ALL</label> 
+                        <input type="checkbox" id="kid" name="TOA" placeholder="kid"><label for="kid">KIDNEYS</label>
+                        <input type="checkbox" id="heart" name="TOA" placeholder="heart"><label for="heart">HEART</label>
+                        <input type="checkbox" id="cor" name="TOA" placeholder="cor"><label for="cor">CORNEA</label>
+                        <input type="checkbox" id="ey" name="TOA" placeholder="ey"><label for="ey">EYES</label>  
+                        <input type="checkbox" id="pan" name="TOA" placeholder="pan"><label for="pan">PANCREAS</label>
+                        <input type="checkbox" id="liv" name="TOA" placeholder="liv"><label for="liv">LIVER</label> 
+                        <input type="checkbox" id="lun" name="TOA" placeholder="lun"><label for="lun">LUNGS</label>
+                        <input type="checkbox" id="bon" name="TOA" placeholder="bon"><label for="bon">BONES</label>
+                        <input type="checkbox" id="skin" name="TOA" placeholder="skin"><label for="skin">SKIN</label>
+                    </td>  
+                    <th style="text-align: left;">
+                        <label for="color">EYES COLOR:<input type="text" id="tel" name="eye" placeholder="(Input Color)"></label>  
+                    </th>
+                    <th colspan="4" style="text-align: left;" >
+                        <label for="eba">EMPLOYER'S BUSINESS ADDRESS:<input type="text" id="eba" name="EMPLOYER'S BUSINESS ADDRESS" placeholder="(Input  EBA)"></label>  
+                    </th>
+                </tr>
+                <tr>
+                    <th colspan="4"style="background-color: darkblue; color: white;">
+                        TYPE OF APPLICATION(TOA)
+                    </th>
+                    <th colspan="5" style="text-align: left;">
+                        <label for="CP">EMERGENCY CONTACT PERSON:<input type="text" id="CP" name="EMERGENCY CONTACT PERSON" placeholder="(Input  ECP)"></label>  
+                    </th>
+                </tr>
+                <tr>
+                    <td colspan="4", rowspan="3">
+                        <input type="checkbox" id="a1" name="TOA" placeholder="a1"><label for="a1">A. NEW</label> 
+                        <input type="checkbox" id="a2" name="TOA" placeholder="a2"><label for="a2">B. RENEWAL</label>
+                        <input type="checkbox" id="a3" name="TOA" placeholder="a3"><label for="a3">C. CONVERSION OF FOREIGN DL</label>
+                        <input type="checkbox" id="a4" name="TOA" placeholder="a4"><label for="a4">D. ADDITIONAL CODE OR CATEGORY</label> 
+                        <input type="checkbox" id="a5" name="TOA" placeholder="a5"><label for="a5">E. CHANGE OF DL CLASSIFICATION</label> 
+                        <input type="checkbox" id="a6" name="TOA" placeholder="a6"><label for="a6">F. EXPIRED DL WITH VALID FDL</label> 
+                        <input type="checkbox" id="a7" name="TOA" placeholder="a7"><label for="a7">G. DUPLICATE</label> 
+                        <input type="checkbox" id="a8" name="TOA" placeholder="a8"><label for="a8"> H. DROPPING OF CATEGORY OR ADD'L OR REMOVAL OF DRIVING CONDITIONS</label>
+                        <input type="checkbox" id="a9" name="TOA" placeholder="a9"><label for="a9"> I. REVISION OF RECORDS</label> 
+                        <input type="checkbox" id="a10" name="TOA" placeholder="a10"><label for="a10">J. ENHANCEMENT OF DL</label>
+                        <input type="checkbox" id="a11" name="TOA" placeholder="a11"><label for="a11">K. CHANGE OF CLUTCH TYPE</label>
+                        <hr>
+                        <input type="checkbox" id="a12" name="TOA" placeholder="a12"><label for="a12">I1. CHANGE ADDRESS</label>
+                        <input type="checkbox" id="a13" name="TOA" placeholder="a13"><label for="a13">I2. CHANGE CIVIL STATUS</label>
+                        <input type="checkbox" id="a14" name="TOA" placeholder="a14"><label for="al4">I3. CHANGE NAME</label> 
+                        <input type="checkbox" id="a15" name="TOA" placeholder="a15"><label for="a15">I4. CHANGE BIRTH DATE</label>
+                        <input type="checkbox" id="a16" name="TOA" placeholder="a16"><label for="a16">I5. Others</label>
+                    </td>
+                    <th colspan="2" style="text-align: left;">
+                        <label for="mca">MERGENCY CONTACT ADDRESS:<input type="text" id="mca" name="MCA" placeholder="(Input MCA)"></label>  
+                    </th>
+                    <th colspan="3" style="text-align: left;">
+                        <label for="mcn">EMERGENCY CONTACT NO.:<input type="text" id="mcn" name="MCN" placeholder="(Input MCN)"></label>  
+                    </th>
+                </tr>
+                <tr>
+                    <th colspan="5" style="text-align: left;">
+                        <label for="ac">AGANCY CODE:<input type="text" id="ac" name="AC" placeholder="(Input AC)"></label>  
+                    </th>
+                </tr>
+                <tr>
+                    <th colspan="2" style="text-align: left;">
+                        <label for="ia">ISSUE DATE:<input type="text" id="ia" name="IA" placeholder="(Input ID)"></label>  
+                    </th>
+                    <th colspan="3" style="text-align: left;">
+                        <label for="ed">EXPIRY DATE:<input type="text" id="ed" name="ED" placeholder="(Input ED)"></label>  
+
+                    </th>
+                </tr>
+                <tr>
+                    <th colspan="9" style="background-color: darkblue; color: white;">
+                        DRIVER'S LICENSE VEHICLE CATEGORY
+                    </th>
+                </tr>
+                <tr>
+                    <th rowspan="2"> EXISTING </th>
+                    <th rowspan="2"> APPLIED </th>
+                    <th colspan="2", rowspan="2"> VEHICLE CATEGORY</th>
+                    <th rowspan="2">SV</th>
+                    <th rowspan="2">NON PRO</th>
+                    <th rowspan="2">PRO</th>
+                    <th colspan="2">CLUTCH TYPE</th>      
+                </tr>  
+                <tr>
+                    <th>AT</th>
+                    <th>MT</th>
+                </tr>
+                <tr>
+                    <td>x</td>
+                    <td>x</td>
+                    <td> LIGHT <br>
+                        A    MOTORCYCLE <br>
+                                 L1   Two wheels with a maximum design speed not exceeding 50 kph <br>
+                                 L2   Three wheels with a maximum design speed not exceeding 50 kph <br>
+                                 L3   Two wheels with a maximum design speed exceeding 50 kph</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                </tr>
+                <tr>
+                    <td>x</td>
+                    <td>x</td>
+                    <td> A1  TRICYCLE <br>
+                        L4    Motorcycle with side cars with a maximum design speed exceeding 50 kph <br>
+                        L5    Three wheels symmetrically arranged with a maximum design speed exceeding 50 kph
+                        L6    Four wheels whose unladen mass is not more than 350kg with maximum design speed not exceeding 45 kph <br>
+                        L7    Four wheels whose unladen mass is not more than 550kg with maximum design speed not exceeding 45 kph</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                </tr>
+                <tr>
+                    <td>x</td>
+                    <td>x</td>
+                    <td> B     M1 Vehicles used for the carriage of passengers and comprising not more than 8 seats in addition to the <br>
+                        driver's seat with GVW up to 5000kgs.</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                </tr>
+                <tr>
+                    <td>x</td>
+                    <td>x</td>
+                    <td> B1   M2 Vehicles used for the carriage of passengers, comprising more than 8 seats in addition to the driver's <br>
+                        seat with GVW up to5000kgs</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                </tr>
+                <tr>
+                    <td>x</td>
+                    <td>x</td>
+                    <td> B2   LIGHT COMMERCIAL VEHICLES <br>
+                        N1   Vehicles used for the carriage of goods and having a GVW up to 3500kgs.</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                </tr>
+                <tr>
+                    <td>x</td>
+                    <td>x</td>
+                    <td> HEAVY <br>
+                        C    HEAVY COMMERCIAL VEHICLES  <br>
+                        N2    Vehicles used for the carriage of goods and having a maximum GVW exceeding 3500kgs but not exceeding 12000kgs <br>
+                       
+                        N3    Vehicles used for the carriage of goods and having a maximum GVW exceeding 12000kgs.</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                </tr>
+                <tr>
+                    <td>x</td>
+                    <td>x</td>
+                    <td> D    BUSES, COACHES and OTHER PASSENGER VEHICLES <br>
+                        M3    Vehicles used for the carriage of passengers, comprising more than 8 seats in addition to the driver's seat <br>
+                       and having a maximum GVW exceeding 5000kgs. </td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                </tr>
+                <tr>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>BE    ARTICULATED PASSENGER CARS - Vehicles with trailer GVW of no more than 3500kgs. <br>
+                        O1    Trailers with a maximum GVW not exceeding 750kgs. <br>
+                        O2     Trailers with a maximum GVW exceeding 750kgs, but not exceeding 3500kgs.</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                </tr>
+                <tr>
+                    <td>x</td>
+                    <td>x</td>
+                    <td> CE    HEAVY ARTICULATED VEHICLES - Articulated Commercial Vehicles with trailer GVW of more than 3500kgs <br>
+                        
+                        O3    Trailers with a maximum GVW exceeding 3500kgs, but not exceeding 10000kgs. <br>
+                         O4    Trailers with a maximum GVW exceeding 10000kgs.</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                    <td>x</td>
+                </tr>
+                <tr>
+                    <th colspan="9" style="background-color: darkblue; color: white;">CONDITIONS</th>
+                </tr>
+    </table>  
+</body>
+</html>
