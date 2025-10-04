@@ -3,78 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LTO Form</title>
-
+    <title>LTO Application Form</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        h2
-        {
-            text-align: center;
-            font-family: arial;
+        body {
+            padding: 20px;
+            background-color: #f5f5f5;
         }
-        table
-        {
-            font-family: arial;
-            border-collapse: collapse;
-            margin: auto; 
-            width: 90;
-        }
-        .header 
-        {
+        
+        .header {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+        }
+        
+        .header img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+        
+        .header .text {
             text-align: center;
-            gap: 20px;
+            flex: 1;
+        }
+        
+        .header h2 {
+            font-size: 1.2rem;
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        
+        .header h3 {
+            font-size: 1rem;
+            margin: 3px 0;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 0.9rem;
+            margin: 3px 0;
+        }
+        
+        table {
+            background-color: white;
+            margin-top: 10px;
+        }
+        
+        th, td {
+            padding: 8px;
+            vertical-align: middle;
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        select {
             padding: 5px;
+            margin: 2px 0;
+            border: 1px solid #ccc;
+            border-radius: 3px;
         }
-        .header img 
-        {
-            width: 70px;
+        
+        input[type="text"] {
+            width: 90%;
         }
-        .header .text 
-        {
-            line-height: 1.2;
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 5px;
         }
-        .header h2, .header h3, .header p 
-        {
-            margin: 2px;
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        #outputArea {
+            margin-top: 30px;
+        }
+        
+        #outputArea table {
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        #outputArea h1 {
+            color: #1e3c72;
+            margin-bottom: 20px;
         }
     </style>
 </head>
 <body>
- 
-   <div class="header">
-    
-    <img src="Image/ss1.png" alt="Left Logo">
+    <div class="container-fluid">
+        <div class="header">
+            <img src="Image/ss1.png" alt="Left Logo">
+            <div class="text">
+                <h2>REPUBLIC OF THE PHILIPPINES</h2>
+                <h3>DEPARTMENT OF TRANSPORTATION</h3>
+                <h3>LAND TRANSPORTATION OFFICE</h3>
+                <p>East Avenue, Quezon City</p>
+            </div>
+            <img src="Image/ss2.png" alt="Right Logo">
+        </div>
 
+        <p style="text-align: center;">
+            <b>DISTRICT OFFICE</b> 
+            <input type="text" id="districtOffice" name="districtOffice" placeholder="Enter District Office" class="form-control d-inline-block w-auto">
+        </p>
 
-    <div class="text">
-      <h2>REPUBLIC OF THE PHILIPPINES</h2>
-      <h3>DEPARTMENT OF TRANSPORTATION</h3>
-      <h3>LAND TRANSPORTATION OFFICE</h3>
-      <p>East Avenue, Quezon City</p>
-    </div>
-
-
-    <img src="Image/ss2.png" alt="Right Logo">
-    </div>
-
-
-    <p style="text-align: center;">
-    <b>DISTRICT OFFICE</b> 
-    <input type="text" id="districtOffice" name="districtOffice" placeholder="Enter District Office">
-    </p>
-
-    <table border="1">
+        <div class="table-responsive">
+            <table border="1" class="table table-bordered">
                 <tr>
                     <th colspan="9" style="background-color: darkblue; color: white;">
-                            APLICATION FOT <br>
-                            STUDENT DRIVER'S PERMIT / DRIVERS LICENSE / CONDUCTORS'S LICENSE(APL)
+                        APLICATION FOT <br>
+                        STUDENT DRIVER'S PERMIT / DRIVERS LICENSE / CONDUCTORS'S LICENSE(APL)
                     </th>
                 </tr>
                 <tr>
                     <th colspan="2">
-                         INSTRUCTIONS
+                        INSTRUCTIONS
                     </th> 
                     <td colspan="2">1. ACCOMPLISH THE FORM COMPLETELY <br>
                         2. PRINT DATA LEGIBLY IN CAPITAL LETTERS</td>
@@ -82,286 +132,378 @@
                         WITH THE REQUIRED SUPPORTING DUCUMENTS</td>
                 </tr>
                 <tr>
-                    <th colspan="9" style="background-color: darkblue; color: darkblue;" >x</th>
+                    <th colspan="9" style="background-color: darkblue; color: darkblue;">x</th>
                 </tr>
                 <tr>
                     <th colspan="9" style="text-align: left;">Name: 
-                    <input type="text" id="name" name="name" placeholder="(Family N, First N, Middle N)">
+                        <input type="text" id="name" name="name" placeholder="(Family N, First N, Middle N)" class="form-control d-inline-block" style="width: 85%;">
                     </th>
                 </tr>
                 <tr>
-                    <th colspan="3"  style="text-align: left;"> 
-                        <label for="address">PRESENT ADDRESS: <input type="text" id="address" name="address" placeholder="(No.,Street,City/Municipality,Province)">
+                    <th colspan="3" style="text-align: left;"> 
+                        <label for="address">PRESENT ADDRESS: 
+                            <input type="text" id="address" name="address" placeholder="(No.,Street,City/Municipality,Province)" class="form-control d-inline-block" style="width: 70%;">
+                        </label>
                     </th>
                     <th colspan="2" style="text-align: left;">
-                        <label for="no">TEL.NO. / CP NO. <input type="text" id="no" name="no" placeholder="(Input No.)"></label>
+                        <label for="no">TEL.NO. / CP NO. 
+                            <input type="text" id="no" name="no" placeholder="(Input No.)" class="form-control d-inline-block" style="width: 60%;">
+                        </label>
                     </th>
                     <th colspan="4" style="text-align: left;">
-                        <label for="tin">TIN: <input type="text" id="tin" name="tin" placeholder="(Input Tin)"></label>
-                        </th>
+                        <label for="tin">TIN: 
+                            <input type="text" id="tin" name="tin" placeholder="(Input Tin)" class="form-control d-inline-block" style="width: 70%;">
+                        </label>
+                    </th>
                 </tr>
                 <tr>
                     <th style="text-align: left;">
-                        <label for="nat">NATIONALITY:<input type="text" id="nat" name="NATIONALITY" placeholder="(Input NATIONALITY)"></label>  
+                        <label for="nat">NATIONALITY:
+                            <input type="text" id="nat" name="NATIONALITY" placeholder="(Input NATIONALITY)" class="form-control d-inline-block" style="width: 60%;">
+                        </label>  
                     </th>
                     <th style="text-align: left; width: 10%;">
                         SEX: <br>
-                        <input type="radio" id="lalaki" name="gender" value="Male">
-                        <label for="lalaki">Male</label> <br>
-                        <input type="radio" id="babai" name="gender" value="Female">
-                        <label for="babai">Female</label>
-                        </th>
-                    <th colspan="" style="text-align: left;">                    
-                        <label for="bday">BIRTH DATE: <input type="date" id="bday" name="bday" max=""></label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="lalaki" name="gender" value="Male">
+                            <label class="form-check-label" for="lalaki">Male</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="babai" name="gender" value="Female">
+                            <label class="form-check-label" for="babai">Female</label>
+                        </div>
+                    </th>
+                    <th style="text-align: left;">                    
+                        <label for="bday">BIRTH DATE: 
+                            <input type="date" id="bday" name="bday" max="" class="form-control d-inline-block" style="width: 60%;">
+                        </label>
                     </th>                   
                     <th style="text-align: left;">
-                         <label for="taas">HEIGHT: <input type="text" id="taas" name="taas" placeholder="(Input HEIGHT(cm))"></label>
+                        <label for="taas">HEIGHT: 
+                            <input type="text" id="taas" name="taas" placeholder="(Input HEIGHT(cm))" class="form-control d-inline-block" style="width: 60%;">
+                        </label>
                     </th>
                     <th style="text-align: left;">
-                        <label for="bigat">WEIGHT: <input type="text" id="bigat" name="bigat" placeholder="(Input WEIGHT(kg))"></label>
+                        <label for="bigat">WEIGHT: 
+                            <input type="text" id="bigat" name="bigat" placeholder="(Input WEIGHT(kg))" class="form-control d-inline-block" style="width: 60%;">
+                        </label>
                     </th>
                     <th colspan="4" style="text-align: left;">
-                        <label for="lnum">LICENSE NUMBER: <input type="text" id="lnum" name="lnum" placeholder="(Input LN)"></label>
+                        <label for="lnum">LICENSE NUMBER: 
+                            <input type="text" id="lnum" name="lnum" placeholder="(Input LN)" class="form-control d-inline-block" style="width: 65%;">
+                        </label>
                     </th>
                 </tr>
                 <tr>
                     <th colspan="4" style="background-color: darkblue; color: white;">CIVIL STATUS(CS)</th>
-                    <th  colspan="5" , rowspan="2" style="text-align: left;">
-                        <label for="bplace"> BIRTHPLACE:<input type="text" id="bplace" name="bplace" placeholder="(City,Municipality,Province)"></label>
+                    <th colspan="5" rowspan="2" style="text-align: left;">
+                        <label for="bplace">BIRTHPLACE:
+                            <input type="text" id="bplace" name="bplace" placeholder="(City,Municipality,Province)" class="form-control d-inline-block" style="width: 75%;">
+                        </label>
                     </th>               
                 </tr>
                 <tr>
                     <td colspan="4" style="text-align: center;">
-                    <input type="radio" id="single" name="status" value="Single">
-                    <label for="single">Single</label>
-
-                    <input type="radio" id="married" name="status" value="Married">
-                    <label for="married">Married</label>
-
-                    <input type="radio" id="widowed" name="status" value="Widowed">
-                    <label for="widowed">Widowed</label> 
-
-                    <input type="radio" id="separated" name="status" value="Separated">
-                    <label for="separated">Separated</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="single" name="status" value="Single">
+                            <label class="form-check-label" for="single">Single</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="married" name="status" value="Married">
+                            <label class="form-check-label" for="married">Married</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="widowed" name="status" value="Widowed">
+                            <label class="form-check-label" for="widowed">Widowed</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="separated" name="status" value="Separated">
+                            <label class="form-check-label" for="separated">Separated</label>
+                        </div>
                     </td>                                                  
                 </tr> 
                 <tr>
-                    <th colspan="" style="background-color: darkblue; color: white;">LICENSE CLASSIFICATION <br>
-                         APPLIED FOR (LCA)
+                    <th style="background-color: darkblue; color: white;">LICENSE CLASSIFICATION <br>
+                        APPLIED FOR (LCA)
                     </th>
                     <th colspan="2" style="background-color: darkblue; color: white;">DRIVING SKILL ACQUIRED FROM (FOR DL APPLICANTS ONLY)</th>
-                    <th colspan="" style="background-color: darkblue; color: white;">HIGHEST EDUCATIONAL <br>
+                    <th style="background-color: darkblue; color: white;">HIGHEST EDUCATIONAL <br>
                         ATTAINMENT (EA)
                     </th>
                     <th colspan="5" style="text-align: left;">
-                          <label for="fname">FATHER'S NAME:<input type="text" id="fname" name="FATHER'S NAME" placeholder="(Family Name,First Name,Middle Name)"></label>
-                        
+                        <label for="fname">FATHER'S NAME:
+                            <input type="text" id="fname" name="FATHER'S NAME" placeholder="(Family Name,First Name,Middle Name)" class="form-control d-inline-block" style="width: 75%;">
+                        </label>
                     </th>
                 </tr>
                 <tr>
                     <td rowspan="3">
-                        <input type="radio" id="sp" name="lca" value="STUDENT-DRIVER'S PERMIT (SP)">
-                        <label for="sp">STUDENT-DRIVER'S PERMIT (SP)</label> <br>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="sp" name="lca" value="STUDENT-DRIVER'S PERMIT (SP)">
+                            <label class="form-check-label" for="sp">STUDENT-DRIVER'S PERMIT (SP)</label>
+                        </div>
                         <br><br>
-
-                        <input type="radio" id="dl1" name="lca" value="DRIVER'S LICENSE (DL)">
-                        <label for="dl1">DRIVER'S LICENSE (DL)</label> <br>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="dl1" name="lca" value="DRIVER'S LICENSE (DL)">
+                            <label class="form-check-label" for="dl1">DRIVER'S LICENSE (DL)</label>
+                        </div>
                         <br><br>
-                        
-                        <input type="radio" id="cl" name="lca" value="3 CONDUCTOR'S LICENSE (CL)">
-                        <label for="cl">CONDUCTOR'S LICENSE (CL)</label>     
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="cl" name="lca" value="3 CONDUCTOR'S LICENSE (CL)">
+                            <label class="form-check-label" for="cl">CONDUCTOR'S LICENSE (CL)</label>
+                        </div>
                     </td>
-                    <td colspan="2", rowspan="3">
-                        <input type="radio" id="a" name="dl2" value="DRIVING SCHOOL">
-                        <label for="a">DRIVING SCHOOL</label> <br>
+                    <td colspan="2" rowspan="3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="a" name="dl2" value="DRIVING SCHOOL">
+                            <label class="form-check-label" for="a">DRIVING SCHOOL</label>
+                        </div>
                         <label for="name1">INSTRUCTOR:
-                            <input type="text" id="name1" name="Name" placeholder="(NAME)">
+                            <input type="text" id="name1" name="Name" placeholder="(NAME)" class="form-control" style="width: 90%;">
                         </label>
                         <br><br>
-
-                        <input type="radio" id="b" name="dl2" value="PRIVATE LICENSED PERSON">
-                        <label for="b">PRIVATE LICENSED PERSON with DL NO.</label> <br>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="b" name="dl2" value="PRIVATE LICENSED PERSON">
+                            <label class="form-check-label" for="b">PRIVATE LICENSED PERSON with DL NO.</label>
+                        </div>
                         <label for="name2">NAME:
-                            <input type="text" id="name2" name="Name" placeholder="(DL NO., NAME)">
+                            <input type="text" id="name2" name="Name" placeholder="(DL NO., NAME)" class="form-control" style="width: 90%;">
                         </label>
                         <br><br>
-
-                        <input type="radio" id="c" name="dl2" value="TESDA">
-                        <label for="c">TESDA</label> <br>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" id="c" name="dl2" value="TESDA">
+                            <label class="form-check-label" for="c">TESDA</label>
+                        </div>
                         <label for="name3">INSTRUCTOR:
-                            <input type="text" id="name3" name="Name" placeholder="(NAME)">
+                            <input type="text" id="name3" name="Name" placeholder="(NAME)" class="form-control" style="width: 90%;">
                         </label>
                     </td>
                     <td rowspan="3">
-                       <input type="checkbox" id="post" name="EA" value="POSTGRADUATE">
-                        <label for="post">POSTGRADUATE</label><br>
-
-                        <input type="checkbox" id="col" name="EA" value="COLLEGE">
-                        <label for="col">COLLEGE</label><br>
-
-                        <input type="checkbox" id="high" name="EA" value="HIGHSCHOOL">
-                        <label for="high">HIGH SCHOOL</label><br>
-
-                        <input type="checkbox" id="elem" name="EA" value="ELEMENTARY">
-                        <label for="elem">ELEMENTARY</label><br>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="post" name="EA" value="POSTGRADUATE">
+                            <label class="form-check-label" for="post">POSTGRADUATE</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="col" name="EA" value="COLLEGE">
+                            <label class="form-check-label" for="col">COLLEGE</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="high" name="EA" value="HIGHSCHOOL">
+                            <label class="form-check-label" for="high">HIGH SCHOOL</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="elem" name="EA" value="ELEMENTARY">
+                            <label class="form-check-label" for="elem">ELEMENTARY</label>
+                        </div>
                     </td>
                     <th colspan="5" style="text-align: left;">                      
-                        <label for="mname">MOTHER'S NAME:<input type="text" id="mname" name="MOTHER'S NAME" placeholder="(Family Name,First Name,Middle Name)"></label>  
+                        <label for="mname">MOTHER'S NAME:
+                            <input type="text" id="mname" name="MOTHER'S NAME" placeholder="(Family Name,First Name,Middle Name)" class="form-control d-inline-block" style="width: 75%;">
+                        </label>  
                     </th>       
-                    <tr>
-                        <th colspan="5" style="text-align: left;">
-                            <label for="sname">SPOUSE NAME:<input type="text" id="sname" name="SPOUSE NAME" placeholder="(Family Name,First Name,Middle Name)"></label>  
-  
-                        </th>
-                    </tr>
-                    <tr>
-                        <th colspan="3" style="text-align: left;">
-                            <label for="ebname">EMPLOYER'S BUSINESS NAME:<input type="text" id="ebname" name="ebname" placeholder="(Input EBN)"></label>  
-
-                        </th>
-                        <th colspan="3" style="text-align: left;">
-                            <label for="tel">TEL NO. :<input type="text" id="tel" name="tel" placeholder="(TEL NO.)"></label>  
-
-                        </th>
-                    </tr>
+                </tr>
+                <tr>
+                    <th colspan="5" style="text-align: left;">
+                        <label for="sname">SPOUSE NAME:
+                            <input type="text" id="sname" name="SPOUSE NAME" placeholder="(Family Name,First Name,Middle Name)" class="form-control d-inline-block" style="width: 75%;">
+                        </label>  
+                    </th>
+                </tr>
+                <tr>
+                    <th colspan="3" style="text-align: left;">
+                        <label for="ebname">EMPLOYER'S BUSINESS NAME:
+                            <input type="text" id="ebname" name="ebname" placeholder="(Input EBN)" class="form-control d-inline-block" style="width: 65%;">
+                        </label>  
+                    </th>
+                    <th colspan="2" style="text-align: left;">
+                        <label for="tel">TEL NO.:
+                            <input type="text" id="tel" name="tel" placeholder="(TEL NO.)" class="form-control d-inline-block" style="width: 60%;">
+                        </label>  
+                    </th>
                 </tr>
                 <tr>
                     <th>BLOOD TYPE:
-                        <select name="bloodtype" id="bloodtype">
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="O">O</option>
-                            <option value="AB">AB</option>
+                        <select name="bloodtype" id="bloodtype" class="form-select d-inline-block w-auto">
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
                         </select>
                     </th>
-                    
                     <td colspan="3">
                         <p><strong>ORGAN DONOR:</strong></p>
-
-                        <input type="radio" id="y" name="odRadio" value="YES">
-                        <label for="y">YES</label>
-
-                        <input type="radio" id="n" name="odRadio" value="NO">
-                        <label for="n">NO</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="y" name="odRadio" value="YES">
+                            <label class="form-check-label" for="y">YES</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="n" name="odRadio" value="NO">
+                            <label class="form-check-label" for="n">NO</label>
+                        </div>
                         <br><br>
-
-                        <input type="checkbox" id="all" name="organs" value="ALL">
-                        <label for="all">ALL</label>
-
-                        <input type="checkbox" id="kid" name="organs" value="KIDNEYS">
-                        <label for="kid">KIDNEYS</label>
-
-                        <input type="checkbox" id="heart" name="organs" value="HEART">
-                        <label for="heart">HEART</label>
-
-                        <input type="checkbox" id="cor" name="organs" value="CORNEA">
-                        <label for="cor">CORNEA</label>
-
-                        <input type="checkbox" id="ey" name="organs" value="EYES">
-                        <label for="ey">EYES</label>
-
-                        <input type="checkbox" id="pan" name="organs" value="PANCREAS">
-                        <label for="pan">PANCREAS</label>
-
-                        <input type="checkbox" id="liv" name="organs" value="LIVER">
-                        <label for="liv">LIVER</label>
-
-                        <input type="checkbox" id="lun" name="organs" value="LUNGS">
-                        <label for="lun">LUNGS</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="all" name="organs" value="ALL">
+                            <label class="form-check-label" for="all">ALL</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="kid" name="organs" value="KIDNEYS">
+                            <label class="form-check-label" for="kid">KIDNEYS</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="heart" name="organs" value="HEART">
+                            <label class="form-check-label" for="heart">HEART</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="cor" name="organs" value="CORNEA">
+                            <label class="form-check-label" for="cor">CORNEA</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="ey" name="organs" value="EYES">
+                            <label class="form-check-label" for="ey">EYES</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="pan" name="organs" value="PANCREAS">
+                            <label class="form-check-label" for="pan">PANCREAS</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="liv" name="organs" value="LIVER">
+                            <label class="form-check-label" for="liv">LIVER</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="lun" name="organs" value="LUNGS">
+                            <label class="form-check-label" for="lun">LUNGS</label>
+                        </div>
                         <br>
-                        <input type="checkbox" id="bon" name="organs" value="BONES">
-                        <label for="bon">BONES</label>
-
-                        <input type="checkbox" id="skin" name="organs" value="SKIN">
-                        <label for="skin">SKIN</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="bon" name="organs" value="BONES">
+                            <label class="form-check-label" for="bon">BONES</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="skin" name="organs" value="SKIN">
+                            <label class="form-check-label" for="skin">SKIN</label>
+                        </div>
                     </td>
                     <th style="text-align: left;">
-                        <label for="color">EYES COLOR:<input type="text" id="eye" name="eye" placeholder="(Input Color)"></label>  
+                        <label for="eye">EYES COLOR:
+                            <input type="text" id="eye" name="eye" placeholder="(Input Color)" class="form-control d-inline-block" style="width: 60%;">
+                        </label>  
                     </th>
-                    <th colspan="4" style="text-align: left;" >
-                        <label for="eba">EMPLOYER'S BUSINESS ADDRESS:<input type="text" id="eba" name="eba" placeholder="(Input  EBA)"></label>  
+                    <th colspan="4" style="text-align: left;">
+                        <label for="eba">EMPLOYER'S BUSINESS ADDRESS:
+                            <input type="text" id="eba" name="eba" placeholder="(Input EBA)" class="form-control d-inline-block" style="width: 70%;">
+                        </label>  
                     </th>
                 </tr>
                 <tr>
-                    <th colspan="4"style="background-color: darkblue; color: white;">
+                    <th colspan="4" style="background-color: darkblue; color: white;">
                         TYPE OF APPLICATION(TOA)
                     </th>
                     <th colspan="5" style="text-align: left;">
-                        <label for="CP">EMERGENCY CONTACT PERSON:<input type="text" id="ecp" name="ecp" placeholder="(Input  ECP)"></label>  
+                        <label for="ecp">EMERGENCY CONTACT PERSON:
+                            <input type="text" id="ecp" name="ecp" placeholder="(Input ECP)" class="form-control d-inline-block" style="width: 70%;">
+                        </label>  
                     </th>
                 </tr>
                 <tr>
                     <td colspan="4" rowspan="3">
-
-                        <input type="checkbox" id="a1" name="TOA" value="A. NEW">
-                        <label for="a1">A. NEW</label><br>
-
-                        <input type="checkbox" id="a2" name="TOA" value="B. RENEWAL">
-                        <label for="a2">B. RENEWAL</label><br>
-
-                        <input type="checkbox" id="a3" name="TOA" value="C. CONVERSION OF FOREIGN DL">
-                        <label for="a3">C. CONVERSION OF FOREIGN DL</label><br>
-
-                        <input type="checkbox" id="a4" name="TOA" value="D. ADDITIONAL CODE OR CATEGORY">
-                        <label for="a4">D. ADDITIONAL CODE OR CATEGORY</label><br>
-
-                        <input type="checkbox" id="a5" name="TOA" value="E. CHANGE OF DL CLASSIFICATION">
-                        <label for="a5">E. CHANGE OF DL CLASSIFICATION</label><br>
-
-                        <input type="checkbox" id="a6" name="TOA" value="F. EXPIRED DL WITH VALID FDL">
-                        <label for="a6">F. EXPIRED DL WITH VALID FDL</label><br>
-
-                        <input type="checkbox" id="a7" name="TOA" value="G. DUPLICATE">
-                        <label for="a7">G. DUPLICATE</label><br>
-
-                        <input type="checkbox" id="a8" name="TOA" value="H. DROPPING OF CATEGORY OR ADD'L OR REMOVAL OF DRIVING CONDITIONS">
-                        <label for="a8">H. DROPPING OF CATEGORY OR ADD'L OR REMOVAL OF DRIVING CONDITIONS</label><br>
-
-                        <input type="checkbox" id="a9" name="TOA" value="I. REVISION OF RECORDS">
-                        <label for="a9">I. REVISION OF RECORDS</label><br>
-
-                        <input type="checkbox" id="a10" name="TOA" value="J. ENHANCEMENT OF DL">
-                        <label for="a10">J. ENHANCEMENT OF DL</label><br>
-
-                        <input type="checkbox" id="a11" name="TOA" value="K. CHANGE OF CLUTCH TYPE">
-                        <label for="a11">K. CHANGE OF CLUTCH TYPE</label><br>
-
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a1" name="TOA" value="A. NEW">
+                            <label class="form-check-label" for="a1">A. NEW</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a2" name="TOA" value="B. RENEWAL">
+                            <label class="form-check-label" for="a2">B. RENEWAL</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a3" name="TOA" value="C. CONVERSION OF FOREIGN DL">
+                            <label class="form-check-label" for="a3">C. CONVERSION OF FOREIGN DL</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a4" name="TOA" value="D. ADDITIONAL CODE OR CATEGORY">
+                            <label class="form-check-label" for="a4">D. ADDITIONAL CODE OR CATEGORY</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a5" name="TOA" value="E. CHANGE OF DL CLASSIFICATION">
+                            <label class="form-check-label" for="a5">E. CHANGE OF DL CLASSIFICATION</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a6" name="TOA" value="F. EXPIRED DL WITH VALID FDL">
+                            <label class="form-check-label" for="a6">F. EXPIRED DL WITH VALID FDL</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a7" name="TOA" value="G. DUPLICATE">
+                            <label class="form-check-label" for="a7">G. DUPLICATE</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a8" name="TOA" value="H. DROPPING OF CATEGORY OR ADD'L OR REMOVAL OF DRIVING CONDITIONS">
+                            <label class="form-check-label" for="a8">H. DROPPING OF CATEGORY OR ADD'L OR REMOVAL OF DRIVING CONDITIONS</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a9" name="TOA" value="I. REVISION OF RECORDS">
+                            <label class="form-check-label" for="a9">I. REVISION OF RECORDS</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a10" name="TOA" value="J. ENHANCEMENT OF DL">
+                            <label class="form-check-label" for="a10">J. ENHANCEMENT OF DL</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a11" name="TOA" value="K. CHANGE OF CLUTCH TYPE">
+                            <label class="form-check-label" for="a11">K. CHANGE OF CLUTCH TYPE</label>
+                        </div>
                         <hr>
-
-                        <input type="checkbox" id="a12" name="TOA" value="I1. CHANGE ADDRESS">
-                        <label for="a12">I1. CHANGE ADDRESS</label><br>
-
-                        <input type="checkbox" id="a13" name="TOA" value="I2. CHANGE CIVIL STATUS">
-                        <label for="a13">I2. CHANGE CIVIL STATUS</label><br>
-
-                        <input type="checkbox" id="a14" name="TOA" value="I3. CHANGE NAME">
-                        <label for="a14">I3. CHANGE NAME</label><br>
-
-                        <input type="checkbox" id="a15" name="TOA" value="I4. CHANGE BIRTH DATE">
-                        <label for="a15">I4. CHANGE BIRTH DATE</label><br>
-
-                        <input type="checkbox" id="a16" name="TOA" value="I5. OTHERS">
-                        <label for="a16">I5. OTHERS</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a12" name="TOA" value="I1. CHANGE ADDRESS">
+                            <label class="form-check-label" for="a12">I1. CHANGE ADDRESS</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a13" name="TOA" value="I2. CHANGE CIVIL STATUS">
+                            <label class="form-check-label" for="a13">I2. CHANGE CIVIL STATUS</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a14" name="TOA" value="I3. CHANGE NAME">
+                            <label class="form-check-label" for="a14">I3. CHANGE NAME</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a15" name="TOA" value="I4. CHANGE BIRTH DATE">
+                            <label class="form-check-label" for="a15">I4. CHANGE BIRTH DATE</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="a16" name="TOA" value="I5. OTHERS">
+                            <label class="form-check-label" for="a16">I5. OTHERS</label>
+                        </div>
                     </td>
                     <th colspan="2" style="text-align: left;">
-                        <label for="eca">EMERGENCY CONTACT ADDRESS:<input type="text" id="eca" name="eca" placeholder="(Input ECA)"></label>  
+                        <label for="eca">EMERGENCY CONTACT ADDRESS:
+                            <input type="text" id="eca" name="eca" placeholder="(Input ECA)" class="form-control d-inline-block" style="width: 75%;">
+                        </label>  
                     </th>
                     <th colspan="3" style="text-align: left;">
-                        <label for="ecn">EMERGENCY CONTACT NO.:<input type="text" id="ecn" name="ecn" placeholder="(Input ECN)"></label>  
+                        <label for="ecn">EMERGENCY CONTACT NO.:
+                            <input type="text" id="ecn" name="ecn" placeholder="(Input ECN)" class="form-control d-inline-block" style="width: 70%;">
+                        </label>  
                     </th>
                 </tr>
                 <tr>
                     <th colspan="5" style="text-align: left;">
-                        <label for="ac">AGANCY CODE:<input type="text" id="ac" name="ac" placeholder="(Input AC)"></label>  
+                        <label for="ac">AGANCY CODE:
+                            <input type="text" id="ac" name="ac" placeholder="(Input AC)" class="form-control d-inline-block" style="width: 80%;">
+                        </label>  
                     </th>
                 </tr>
                 <tr>
                     <th colspan="2" style="text-align: left;">
-                        <label for="ia">ISSUE DATE:<input type="date" id="id" name="id" placeholder="(Input IDATE)"></label>  
+                        <label for="id">ISSUE DATE:
+                            <input type="date" id="id" name="id" placeholder="(Input IDATE)" class="form-control d-inline-block" style="width: 60%;">
+                        </label>  
                     </th>
                     <th colspan="3" style="text-align: left;">
-                        <label for="ed">EXPIRY DATE:<input type="date" id="ed" name="ed" placeholder="(Input EDATE)"></label>  
-
+                        <label for="ed">EXPIRY DATE:
+                            <input type="date" id="ed" name="ed" placeholder="(Input EDATE)" class="form-control d-inline-block" style="width: 60%;">
+                        </label>  
                     </th>
                 </tr>
                 <tr>
@@ -370,9 +512,9 @@
                     </th>
                 </tr>
                 <tr>
-                    <th rowspan="2"> EXISTING </th>
-                    <th rowspan="2"> APPLIED </th>
-                    <th colspan="2", rowspan="2"> VEHICLE CATEGORY</th>
+                    <th rowspan="2">EXISTING</th>
+                    <th rowspan="2">APPLIED</th>
+                    <th colspan="2" rowspan="2">VEHICLE CATEGORY</th>
                     <th rowspan="2">SV</th>
                     <th rowspan="2">NON PRO</th>
                     <th rowspan="2">PRO</th>
@@ -384,576 +526,577 @@
                 </tr>
                 <tr>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="ex1" name="EX" placeholder="ex1"><label for="ex1"></label>
+                        <input class="form-check-input" type="checkbox" id="ex1" name="EX">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="app1" name="APP" placeholder="app1"><label for="app1"></label>
+                        <input class="form-check-input" type="checkbox" id="app1" name="APP">
                     </td>
-                    <td> LIGHT <br>
-                        A    MOTORCYCLE <br>
-                                 L1   Two wheels with a maximum design speed not exceeding 50 kph <br>
-                                 L2   Three wheels with a maximum design speed not exceeding 50 kph <br>
-                                 L3   Two wheels with a maximum design speed exceeding 50 kph</td>
-                    <td> <img src="Image/1.png" alt=""></td>
+                    <td>LIGHT <br>
+                        A MOTORCYCLE <br>
+                        L1 Two wheels with a maximum design speed not exceeding 50 kph <br>
+                        L2 Three wheels with a maximum design speed not exceeding 50 kph <br>
+                        L3 Two wheels with a maximum design speed exceeding 50 kph</td>
+                    <td><img src="Image/1.png" alt="" class="img-fluid"></td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="sv1" name="SV" placeholder="sv1"><label for="sv1"></label>
+                        <input class="form-check-input" type="checkbox" id="sv1" name="SV">
                     </td>             
-                   <td style="text-align: center;">
-                        <input type="checkbox" id="np1" name="NP" placeholder="np1"><label for="np1"></label> <br>
-                        <input type="checkbox" id="np2" name="NP" placeholder="np2"><label for="np2"></label> <br>
-                        <input type="checkbox" id="np3" name="NP" placeholder="np3"><label for="np3"></label>
+                    <td style="text-align: center;">
+                        <input class="form-check-input" type="checkbox" id="np1" name="NP"><br>
+                        <input class="form-check-input" type="checkbox" id="np2" name="NP"><br>
+                        <input class="form-check-input" type="checkbox" id="np3" name="NP">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="pro1" name="PRO" placeholder="pro1"><label for="pro1"></label>
+                        <input class="form-check-input" type="checkbox" id="pro1" name="PRO">
                     </td>       
                     <td style="text-align: center;">
-                        <input type="checkbox" id="at1" name="AT" placeholder="at1"><label for="at1"></label>
+                        <input class="form-check-input" type="checkbox" id="at1" name="AT">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="mt1" name="MT" placeholder="mt1"><label for="mt1"></label>
+                        <input class="form-check-input" type="checkbox" id="mt1" name="MT">
                     </td>
                 </tr>
                 <tr>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="ex2" name="EX" placeholder="ex2"><label for="ex2"></label>
+                        <input class="form-check-input" type="checkbox" id="ex2" name="EX">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="app2" name="APP" placeholder="app2"><label for="app2"></label>
+                        <input class="form-check-input" type="checkbox" id="app2" name="APP">
                     </td>
-                    <td> A1  TRICYCLE <br>
-                        L4    Motorcycle with side cars with a maximum design speed exceeding 50 kph <br>
-                        L5    Three wheels symmetrically arranged with a maximum design speed exceeding 50 kph
-                        L6    Four wheels whose unladen mass is not more than 350kg with maximum design speed not exceeding 45 kph <br>
-                        L7    Four wheels whose unladen mass is not more than 550kg with maximum design speed not exceeding 45 kph</td>
-                    <td><img src="Image/2.png" alt=""></td>
+                    <td>A1 TRICYCLE <br>
+                        L4 Motorcycle with side cars with a maximum design speed exceeding 50 kph <br>
+                        L5 Three wheels symmetrically arranged with a maximum design speed exceeding 50 kph <br>
+                        L6 Four wheels whose unladen mass is not more than 350kg with maximum design speed not exceeding 45 kph <br>
+                        L7 Four wheels whose unladen mass is not more than 550kg with maximum design speed not exceeding 45 kph</td>
+                    <td><img src="Image/2.png" alt="" class="img-fluid"></td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="sv2" name="SV" placeholder="sv2"><label for="sv2"></label>
+                        <input class="form-check-input" type="checkbox" id="sv2" name="SV">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="np4" name="NP" placeholder="np4"><label for="np4"></label> <br>
-                        <input type="checkbox" id="np5" name="NP" placeholder="np5"><label for="np5"></label> <br>
-                        <input type="checkbox" id="np6" name="NP" placeholder="np6"><label for="np6"></label> <br>
-                        <input type="checkbox" id="np7" name="NP" placeholder="np7"><label for="np7"></label>
+                        <input class="form-check-input" type="checkbox" id="np4" name="NP"><br>
+                        <input class="form-check-input" type="checkbox" id="np5" name="NP"><br>
+                        <input class="form-check-input" type="checkbox" id="np6" name="NP"><br>
+                        <input class="form-check-input" type="checkbox" id="np7" name="NP">
                     </td>                   
                     <td style="text-align: center;">
-                        <input type="checkbox" id="pro2" name="PRO" placeholder="pro2"><label for="pro2"></label>
-                    </td>
-                   <td style="text-align: center;">
-                        <input type="checkbox" id="at2" name="AT" placeholder="at2"><label for="at2"></label>
+                        <input class="form-check-input" type="checkbox" id="pro2" name="PRO">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="mt2" name="MT" placeholder="mt2"><label for="mt2"></label>
+                        <input class="form-check-input" type="checkbox" id="at2" name="AT">
+                    </td>
+                    <td style="text-align: center;">
+                        <input class="form-check-input" type="checkbox" id="mt2" name="MT">
                     </td>
                 </tr>
                 <tr>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="ex3" name="EX" placeholder="ex3"><label for="ex3"></label>
+                        <input class="form-check-input" type="checkbox" id="ex3" name="EX">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="app3" name="APP" placeholder="app3"><label for="app3"></label>
+                        <input class="form-check-input" type="checkbox" id="app3" name="APP">
                     </td>
-                    <td> B     M1 Vehicles used for the carriage of passengers and comprising not more than 8 seats in addition to the <br>
+                    <td>B M1 Vehicles used for the carriage of passengers and comprising not more than 8 seats in addition to the <br>
                         driver's seat with GVW up to 5000kgs.</td>
-                    <td><img src="Image/3.png" alt=""></td>
+                    <td><img src="Image/3.png" alt="" class="img-fluid"></td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="sv3" name="SV" placeholder="sv3"><label for="sv3"></label>
+                        <input class="form-check-input" type="checkbox" id="sv3" name="SV">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="np8" name="NP" placeholder="np8"><label for="np8"></label> <br>
+                        <input class="form-check-input" type="checkbox" id="np8" name="NP">
                     </td>                   
                     <td style="text-align: center;">
-                        <input type="checkbox" id="pro3" name="PRO" placeholder="pro3"><label for="pro3"></label>
+                        <input class="form-check-input" type="checkbox" id="pro3" name="PRO">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="at3" name="AT" placeholder="at3"><label for="at3"></label>
+                        <input class="form-check-input" type="checkbox" id="at3" name="AT">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="mt3" name="MT" placeholder="mt3"><label for="mt3"></label>
+                        <input class="form-check-input" type="checkbox" id="mt3" name="MT">
                     </td>
                 </tr>
                 <tr>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="ex4" name="EX" placeholder="ex4"><label for="ex4"></label>
+                        <input class="form-check-input" type="checkbox" id="ex4" name="EX">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="app4" name="APP" placeholder="app4"><label for="app4"></label>
+                        <input class="form-check-input" type="checkbox" id="app4" name="APP">
                     </td>
-                    <td> B1   M2 Vehicles used for the carriage of passengers, comprising more than 8 seats in addition to the driver's <br>
+                    <td>B1 M2 Vehicles used for the carriage of passengers, comprising more than 8 seats in addition to the driver's <br>
                         seat with GVW up to5000kgs</td>
-                    <td><img src="Image/4.png" alt=""></td>
+                    <td><img src="Image/4.png" alt="" class="img-fluid"></td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="sv4" name="SV" placeholder="sv4"><label for="sv4"></label>
+                        <input class="form-check-input" type="checkbox" id="sv4" name="SV">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="np9" name="NP" placeholder="np9"><label for="np9"></label> <br>
+                        <input class="form-check-input" type="checkbox" id="np9" name="NP">
                     </td>                    
                     <td style="text-align: center;">
-                        <input type="checkbox" id="pro4" name="PRO" placeholder="pro4"><label for="pro4"></label>
+                        <input class="form-check-input" type="checkbox" id="pro4" name="PRO">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="at4" name="AT" placeholder="at4"><label for="at4"></label>
+                        <input class="form-check-input" type="checkbox" id="at4" name="AT">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="mt4" name="MT" placeholder="mt4"><label for="mt4"></label>
+                        <input class="form-check-input" type="checkbox" id="mt4" name="MT">
                     </td>
                 </tr>
                 <tr>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="ex5" name="EX" placeholder="ex5"><label for="ex5"></label>
+                        <input class="form-check-input" type="checkbox" id="ex5" name="EX">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="app5" name="APP" placeholder="app5"><label for="app5"></label>
+                        <input class="form-check-input" type="checkbox" id="app5" name="APP">
                     </td>
-                    <td> B2   LIGHT COMMERCIAL VEHICLES <br>
-                        N1   Vehicles used for the carriage of goods and having a GVW up to 3500kgs.</td>
-                    <td><img src="Image/5.png" alt=""></td>
-                     <td style="text-align: center;">
-                        <input type="checkbox" id="sv5" name="SV" placeholder="sv5"><label for="sv5"></label>
+                    <td>B2 LIGHT COMMERCIAL VEHICLES <br>
+                        N1 Vehicles used for the carriage of goods and having a GVW up to 3500kgs.</td>
+                    <td><img src="Image/5.png" alt="" class="img-fluid"></td>
+                    <td style="text-align: center;">
+                        <input class="form-check-input" type="checkbox" id="sv5" name="SV">
                     </td>
-                   <td style="text-align: center;">
-                        <input type="checkbox" id="np10" name="NP" placeholder="np10"><label for="np10"></label> <br>
+                    <td style="text-align: center;">
+                        <input class="form-check-input" type="checkbox" id="np10" name="NP">
                     </td>                   
                     <td style="text-align: center;">
-                        <input type="checkbox" id="pro5" name="PRO" placeholder="pro5"><label for="pro5"></label>
+                        <input class="form-check-input" type="checkbox" id="pro5" name="PRO">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="at5" name="AT" placeholder="at5"><label for="at5"></label>
+                        <input class="form-check-input" type="checkbox" id="at5" name="AT">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="mt5" name="MT" placeholder="mt5"><label for="mt5"></label>
+                        <input class="form-check-input" type="checkbox" id="mt5" name="MT">
                     </td>
                 </tr>
                 <tr>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="ex6" name="EX" placeholder="ex6"><label for="ex6"></label>
+                        <input class="form-check-input" type="checkbox" id="ex6" name="EX">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="app6" name="APP" placeholder="app6"><label for="app6"></label>
+                        <input class="form-check-input" type="checkbox" id="app6" name="APP">
                     </td>
-                    <td> HEAVY <br>
-                        C    HEAVY COMMERCIAL VEHICLES  <br>
-                        N2    Vehicles used for the carriage of goods and having a maximum GVW exceeding 3500kgs but not exceeding 12000kgs <br>
-                       
-                        N3    Vehicles used for the carriage of goods and having a maximum GVW exceeding 12000kgs.</td>
-                    <td><img src="Image/6.png" alt=""></td>
+                    <td>HEAVY <br>
+                        C HEAVY COMMERCIAL VEHICLES <br>
+                        N2 Vehicles used for the carriage of goods and having a maximum GVW exceeding 3500kgs but not exceeding 12000kgs <br>
+                        N3 Vehicles used for the carriage of goods and having a maximum GVW exceeding 12000kgs.</td>
+                    <td><img src="Image/6.png" alt="" class="img-fluid"></td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="sv6" name="SV" placeholder="sv6"><label for="sv6"></label>
+                        <input class="form-check-input" type="checkbox" id="sv6" name="SV">
                     </td>
                     <td></td>                    
                     <td style="text-align: center;">
-                        <input type="checkbox" id="pro6" name="PRO" placeholder="pro6"><label for="pro6"></label>
-                    </td>
-                   <td style="text-align: center;">
-                        <input type="checkbox" id="at6" name="AT" placeholder="at6"><label for="at6"></label>
+                        <input class="form-check-input" type="checkbox" id="pro6" name="PRO">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="mt6" name="MT" placeholder="mt6"><label for="mt6"></label>
+                        <input class="form-check-input" type="checkbox" id="at6" name="AT">
+                    </td>
+                    <td style="text-align: center;">
+                        <input class="form-check-input" type="checkbox" id="mt6" name="MT">
                     </td>
                 </tr>
                 <tr>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="ex7" name="EX" placeholder="ex7"><label for="ex7"></label>
+                        <input class="form-check-input" type="checkbox" id="ex7" name="EX">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="app7" name="APP" placeholder="app7"><label for="app7"></label>
+                        <input class="form-check-input" type="checkbox" id="app7" name="APP">
                     </td>
-                    <td> D    BUSES, COACHES and OTHER PASSENGER VEHICLES <br>
-                        M3    Vehicles used for the carriage of passengers, comprising more than 8 seats in addition to the driver's seat <br>
-                       and having a maximum GVW exceeding 5000kgs. </td>
-                    <td><img src="Image/7.png" alt=""></td>
+                    <td>D BUSES, COACHES and OTHER PASSENGER VEHICLES <br>
+                        M3 Vehicles used for the carriage of passengers, comprising more than 8 seats in addition to the driver's seat <br>
+                        and having a maximum GVW exceeding 5000kgs.</td>
+                    <td><img src="Image/7.png" alt="" class="img-fluid"></td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="sv7" name="SV" placeholder="sv7"><label for="sv7"></label>
+                        <input class="form-check-input" type="checkbox" id="sv7" name="SV">
                     </td>
                     <td></td>                    
                     <td style="text-align: center;">
-                        <input type="checkbox" id="pro7" name="PRO" placeholder="pro7"><label for="pro7"></label>
+                        <input class="form-check-input" type="checkbox" id="pro7" name="PRO">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="at7" name="AT" placeholder="at7"><label for="at7"></label>
+                        <input class="form-check-input" type="checkbox" id="at7" name="AT">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="mt7" name="MT" placeholder="mt7"><label for="mt7"></label>
+                        <input class="form-check-input" type="checkbox" id="mt7" name="MT">
                     </td>
                 </tr>
                 <tr>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="ex8" name="EX" placeholder="ex8"><label for="ex8"></label>
+                        <input class="form-check-input" type="checkbox" id="ex8" name="EX">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="app8" name="APP" placeholder="app8"><label for="app8"></label>
+                        <input class="form-check-input" type="checkbox" id="app8" name="APP">
                     </td>
-                    <td>BE    ARTICULATED PASSENGER CARS - Vehicles with trailer GVW of no more than 3500kgs. <br>
-                        O1    Trailers with a maximum GVW not exceeding 750kgs. <br>
-                        O2     Trailers with a maximum GVW exceeding 750kgs, but not exceeding 3500kgs.</td>
-                    <td><img src="Image/8.png" alt=""></td>
+                    <td>BE ARTICULATED PASSENGER CARS - Vehicles with trailer GVW of no more than 3500kgs. <br>
+                        O1 Trailers with a maximum GVW not exceeding 750kgs. <br>
+                        O2 Trailers with a maximum GVW exceeding 750kgs, but not exceeding 3500kgs.</td>
+                    <td><img src="Image/8.png" alt="" class="img-fluid"></td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="sv8" name="SV8" placeholder="sv"><label for="sv8"></label>
+                        <input class="form-check-input" type="checkbox" id="sv8" name="SV8">
                     </td>
                     <td></td>                   
                     <td style="text-align: center;">
-                        <input type="checkbox" id="pro8" name="PRO" placeholder="pro8"><label for="pro8"></label>
+                        <input class="form-check-input" type="checkbox" id="pro8" name="PRO">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="at8" name="AT" placeholder="at8"><label for="at8"></label>
+                        <input class="form-check-input" type="checkbox" id="at8" name="AT">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="mt8" name="MT" placeholder="mt8"><label for="mt8"></label>
+                        <input class="form-check-input" type="checkbox" id="mt8" name="MT">
                     </td>
                 </tr>
                 <tr>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="ex9" name="EX" placeholder="ex9"><label for="ex9"></label>
+                        <input class="form-check-input" type="checkbox" id="ex9" name="EX">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="app9" name="APP" placeholder="app9"><label for="app9"></label>
+                        <input class="form-check-input" type="checkbox" id="app9" name="APP">
                     </td>
-                    <td> CE    HEAVY ARTICULATED VEHICLES - Articulated Commercial Vehicles with trailer GVW of more than 3500kgs <br>
-                        
-                        O3    Trailers with a maximum GVW exceeding 3500kgs, but not exceeding 10000kgs. <br>
-                         O4    Trailers with a maximum GVW exceeding 10000kgs.</td>
-                    <td><img src="Image/9.png" alt=""></td>
+                    <td>CE HEAVY ARTICULATED VEHICLES - Articulated Commercial Vehicles with trailer GVW of more than 3500kgs <br>
+                        O3 Trailers with a maximum GVW exceeding 3500kgs, but not exceeding 10000kgs. <br>
+                        O4 Trailers with a maximum GVW exceeding 10000kgs.</td>
+                    <td><img src="Image/9.png" alt="" class="img-fluid"></td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="sv9" name="SV" placeholder="sv9"><label for="sv9"></label>
+                        <input class="form-check-input" type="checkbox" id="sv9" name="SV">
                     </td>
                     <td></td>                    
                     <td style="text-align: center;">
-                        <input type="checkbox" id="pro9" name="PRO" placeholder="pro9"><label for="pro9"></label>
-                    </td>
-                   <td style="text-align: center;">
-                        <input type="checkbox" id="at9" name="AT" placeholder="at9"><label for="at9"></label>
+                        <input class="form-check-input" type="checkbox" id="pro9" name="PRO">
                     </td>
                     <td style="text-align: center;">
-                        <input type="checkbox" id="mt9" name="MT" placeholder="mt9"><label for="mt9"></label>
+                        <input class="form-check-input" type="checkbox" id="at9" name="AT">
+                    </td>
+                    <td style="text-align: center;">
+                        <input class="form-check-input" type="checkbox" id="mt9" name="MT">
                     </td>
                 </tr>
                 <tr>
                     <th colspan="9" style="background-color: darkblue; color: white;">CONDITIONS</th>
                 </tr>
-                  <tr>
+                <tr>
                     <td colspan="9">
-                        <input type="checkbox" id="1" name="CONDITIONS" placeholder="1"><label for="1">1. WEAR CORRECTIVE LENSE</label> 
-                        <input type="checkbox" id="2" name="CONDITIONS" placeholder="2"><label for="2">2. DRIVE ONLY W/ SPECIAL EQUIPMENT FOR UPPER LIMBS/LOWER LIMBS</label> <br>
-                        <input type="checkbox" id="3" name="CONDITIONS" placeholder="3"><label for="3">3. DRIVE CUSTOMIZED MOTOR VEHICLE ONLY</label> 
-                        <input type="checkbox" id="4" name="CONDITIONS" placeholder="4"><label for="4">4. DAYLIGHT DRIVING ONLY</label> 
-                        <input type="checkbox" id="5" name="CONDITIONS" placeholder="5"><label for="5">5. HEARING AID IS REQUIRED</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="1" name="CONDITIONS">
+                            <label class="form-check-label" for="1">1. WEAR CORRECTIVE LENSE</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="2" name="CONDITIONS">
+                            <label class="form-check-label" for="2">2. DRIVE ONLY W/ SPECIAL EQUIPMENT FOR UPPER LIMBS/LOWER LIMBS</label>
+                        </div>
+                        <br>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="3" name="CONDITIONS">
+                            <label class="form-check-label" for="3">3. DRIVE CUSTOMIZED MOTOR VEHICLE ONLY</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="4" name="CONDITIONS">
+                            <label class="form-check-label" for="4">4. DAYLIGHT DRIVING ONLY</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="5" name="CONDITIONS">
+                            <label class="form-check-label" for="5">5. HEARING AID IS REQUIRED</label>
+                        </div>
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="2" , rowspan="2" style="text-align: center;"> 
+                    <td colspan="2" rowspan="2" style="text-align: center;"> 
                         FILL THIS UP ONLY IF YOUR <br>
                         NAME ABOVE IS DIFFERENT <br>
                         FROM YOUR NAME IN <br>
                         PREVIOUS LICENSE
                     </td>
-                    <td colspan="2" , rowspan="2">
-                        <label for="pn">PREVIOUS NAME:<input type="text" id="pn" name="PN" placeholder="(Family Name, First Name, Middle Name)"></label>  
-
+                    <td colspan="2" rowspan="2">
+                        <label for="pn">PREVIOUS NAME:
+                            <input type="text" id="pn" name="PN" placeholder="(Family Name, First Name, Middle Name)" class="form-control d-inline-block" style="width: 80%;">
+                        </label>  
                     </td>
-                    <th colspan="5" style="background-color: darkblue; color: white; text-align: center;" >
+                    <th colspan="5" style="background-color: darkblue; color: white; text-align: center;">
                         TO BE ACCOMPLISHED BY LTO PERSONNEL ONLY
                     </th>
                 </tr>
                 <tr>
-                  <td rowspan="3" colspan="5" style="text-align: center;">
-                    THIS IS TO CERTIFY THAT I HAVE CAREFULLY <br>
-                    EVALUATED THIS APPLICATION INCLUDING THE<br>
-                     SUPPORTING DOCUMENTS <br><br>
-
-                    PRINT NAME (EVALUATOR): <br>
-                    <input type="text" id="evaluatorName" name="evaluatorName" placeholder="Evaluator's Full Name"> <br><br>
-
-                    UPLOAD SIGNATURE: <br>
-                    <input type="file" id="evaluatorSig" name="evaluatorSig" accept="image/*">
-                </td>
+                    <td rowspan="3" colspan="5" style="text-align: center;">
+                        THIS IS TO CERTIFY THAT I HAVE CAREFULLY <br>
+                        EVALUATED THIS APPLICATION INCLUDING THE<br>
+                        SUPPORTING DOCUMENTS <br><br>
+                        PRINT NAME (EVALUATOR): <br>
+                        <input type="text" id="evaluatorName" name="evaluatorName" placeholder="Evaluator's Full Name" class="form-control d-inline-block w-75"> <br><br>
+                        UPLOAD SIGNATURE: <br>
+                        <input type="file" id="evaluatorSig" name="evaluatorSig" accept="image/*" class="form-control d-inline-block w-75">
+                    </td>
                 </tr>
                 <tr>
                     <td colspan="2" style="text-align: center;">
-                    THIS IS TO CERTIFY UNDER PENALTY <br>
-                    OF PERJURY THAT THE INFORMATION I <br>
-                    HAVE GIVEN IS TRUE AND CORRECT
+                        THIS IS TO CERTIFY UNDER PENALTY <br>
+                        OF PERJURY THAT THE INFORMATION I <br>
+                        HAVE GIVEN IS TRUE AND CORRECT
                     </td>
                     <td rowspan="4" colspan="2" style="text-align: center;">
-                    BY SIGNING THIS FORM, I VOLUNTARILY AUTHORIZE <br>
-                    LTO TO ALLOW DISCLOSURE OF THE ABOVE  PERSONAL <br>
-                    INFORMATION TO ANY AUTHORIZED GOVERNMENT AGENCY.
-
-                    PRINTED NAME: <br>
-                    <input type="text" id="sigName" name="sigName" placeholder="Enter Printed Name"> <br><br>
-
-                    UPLOAD SIGNATURE: <br>
-                    <input type="file" id="sigImage" name="sigImage" accept="image/*">
-                </td>
+                        BY SIGNING THIS FORM, I VOLUNTARILY AUTHORIZE <br>
+                        LTO TO ALLOW DISCLOSURE OF THE ABOVE PERSONAL <br>
+                        INFORMATION TO ANY AUTHORIZED GOVERNMENT AGENCY.<br><br>
+                        PRINTED NAME: <br>
+                        <input type="text" id="sigName" name="sigName" placeholder="Enter Printed Name" class="form-control d-inline-block w-75"> <br><br>
+                        UPLOAD SIGNATURE: <br>
+                        <input type="file" id="sigImage" name="sigImage" accept="image/*" class="form-control d-inline-block w-75">
+                    </td>
                 </tr>
+                <tr>
+                    <td colspan="2" style="text-align: center;">
+                        <button type="button" onclick="functionSubmit()" id="submit" name="submit" class="btn btn-primary">Submit</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Output Area -->
+        <div id="outputArea"></div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function functionSubmit() {
+            let districtOffice = document.getElementById("districtOffice").value;
+            let name = document.getElementById("name").value;
+            let address = document.getElementById("address").value;
+            let no = document.getElementById("no").value;
+            let tin = document.getElementById("tin").value;
+            let nat = document.getElementById("nat").value;
 
-            <tr>
-            <td colspan="2" style="text-align: center;" >
-                <input style="background-color: darkblue; color: aliceblue;" type="button" onclick="functionSubmit()" id="submit" name="submit" value="Submit">
-            </td>
-            </tr>
-    </table>  
-     <div id="outputArea"></div>
-     <script>
-             function functionSubmit() 
-             {
-                let districtOffice = document.getElementById("districtOffice").value;
+            let sex = document.querySelector('input[name="gender"]:checked');
+            let sexValue = sex ? sex.value : 'N/A';
 
-                let name = document.getElementById("name").value;
-                let address = document.getElementById("address").value;
-                let no = document.getElementById("no").value;
-                let tin = document.getElementById("tin").value;
-                let nat = document.getElementById("nat").value;
+            let bday = document.getElementById("bday").value;
+            let taas = document.getElementById("taas").value;
+            let bigat = document.getElementById("bigat").value;
+            let lnum = document.getElementById("lnum").value;
 
-                let sex = document.querySelector('input[name="gender"]:checked');
-                let sexValue = sex ? sex.value : 'N/A';
+            let statusElement = document.querySelector('input[name="status"]:checked');
+            let statuses = statusElement ? statusElement.value : "N/A";
 
-                let bday = document.getElementById("bday").value;
-                let taas = document.getElementById("taas").value;
-                let bigat = document.getElementById("bigat").value;
-                let lnum = document.getElementById("lnum").value; 
+            let bplace = document.getElementById("bplace").value;
+            let fname = document.getElementById("fname").value;
+            let mname = document.getElementById("mname").value;
+            let sname = document.getElementById("sname").value;
+            let ebname = document.getElementById("ebname").value;
 
-                let statusElement = document.querySelector('input[name="status"]:checked');
-                let statuses = statusElement ? statusElement.value : "N/A";
+            let tel = document.getElementById("tel").value;
+            let eye = document.getElementById("eye").value;
+            let eba = document.getElementById("eba").value;
+            let ecp = document.getElementById("ecp").value;
+            let eca = document.getElementById("eca").value;
+            let ecn = document.getElementById("ecn").value;
 
-                let bplace = document.getElementById("bplace").value; 
-                let fname = document.getElementById("fname").value; 
-                let mname = document.getElementById("mname").value;
-                let sname = document.getElementById("sname").value; 
-                let ebname = document.getElementById("ebname").value; 
+            let ac = document.getElementById("ac").value;
+            let id = document.getElementById("id").value;
+            let ed = document.getElementById("ed").value;
 
-                let tel = document.getElementById("tel").value; 
-                let eye = document.getElementById("eye").value; 
-                let eba = document.getElementById("eba").value;
-                let ecp = document.getElementById("ecp").value; 
-                let eca = document.getElementById("eca").value; 
-                let ecn = document.getElementById("ecn").value;
-                     
-                let ac = document.getElementById("ac").value; 
-                let id = document.getElementById("id").value;
-                let ed = document.getElementById("ed").value;
+            let licenseElement = document.querySelector('input[name="lca"]:checked');
+            let licenseType = licenseElement ? licenseElement.value : "N/A";
 
-                let licenseElement = document.querySelector('input[name="lca"]:checked');
-                let licenseType = licenseElement ? licenseElement.value : "N/A";
+            let instructorTypeElement = document.querySelector('input[name="dl2"]:checked');
+            let instructorType = instructorTypeElement ? instructorTypeElement.value : "N/A";
 
-                let instructorTypeElement = document.querySelector('input[name="dl2"]:checked');
-                let instructorType = instructorTypeElement ? instructorTypeElement.value : "N/A";
-
-                let instructorName = "N/A";
-                if (instructorTypeElement) 
-                {
-                    switch (instructorTypeElement.id) 
-                    {
-                        case 'a':
-                            instructorName = document.getElementById("name1").value;
-                            break;
-                        case 'b':
-                            instructorName = document.getElementById("name2").value;
-                            break;
-                        case 'c':
-                            instructorName = document.getElementById("name3").value;
-                            break;
-                    }
+            let instructorName = "N/A";
+            if (instructorTypeElement) {
+                switch (instructorTypeElement.id) {
+                    case 'a':
+                        instructorName = document.getElementById("name1").value;
+                        break;
+                    case 'b':
+                        instructorName = document.getElementById("name2").value;
+                        break;
+                    case 'c':
+                        instructorName = document.getElementById("name3").value;
+                        break;
                 }
+            }
 
-                let eaCheckboxes = document.querySelectorAll('input[name="EA"]:checked');
-                let educationalAttainment = [];
+            let eaCheckboxes = document.querySelectorAll('input[name="EA"]:checked');
+            let educationalAttainment = [];
+            eaCheckboxes.forEach(function (checkbox) {
+                educationalAttainment.push(checkbox.value);
+            });
+            let eaResult = educationalAttainment.length > 0 ? educationalAttainment.join(", ") : "None selected";
 
-                eaCheckboxes.forEach(function (checkbox) {
-                    educationalAttainment.push(checkbox.value);
+            let bloodType = document.getElementById("bloodtype").value;
+
+            let donorDecision = document.querySelector('input[name="odRadio"]:checked');
+            let organDonor = donorDecision ? donorDecision.value : "Not specified";
+
+            let selectedOrgans = [];
+            if (organDonor === "YES") {
+                let organCheckboxes = document.querySelectorAll('input[name="organs"]:checked');
+                organCheckboxes.forEach(function (checkbox) {
+                    selectedOrgans.push(checkbox.value);
                 });
+            }
+            let organList = selectedOrgans.length > 0 ? selectedOrgans.join(", ") : "None selected or not applicable";
 
-                let eaResult = educationalAttainment.length > 0 ? educationalAttainment.join(", ") : "None selected";
+            let toaCheckboxes = document.querySelectorAll('input[name="TOA"]:checked');
+            let toaValues = [];
+            toaCheckboxes.forEach(function (checkbox) {
+                toaValues.push(checkbox.value);
+            });
+            let toaResult = toaValues.length > 0 ? toaValues.join(", ") : "None selected";
 
-                let bloodType = document.getElementById("bloodtype").value;
+            let ex = document.getElementById("ex1").checked ? "✓" : "✗";
+            let app = document.getElementById("app1").checked ? "✓" : "✗";
+            let sv = document.getElementById("sv1").checked ? "✓" : "✗";
+            let np1 = document.getElementById("np1").checked ? "✓" : "✗";
+            let np2 = document.getElementById("np2").checked ? "✓" : "✗";
+            let np3 = document.getElementById("np3").checked ? "✓" : "✗";
+            let pro = document.getElementById("pro1").checked ? "✓" : "✗";
+            let at = document.getElementById("at1").checked ? "✓" : "✗";
+            let mt = document.getElementById("mt1").checked ? "✓" : "✗";
 
-                let donorDecision = document.querySelector('input[name="odRadio"]:checked');
-                let organDonor = donorDecision ? donorDecision.value : "Not specified";
+            let ex2 = document.getElementById("ex2").checked ? "✓" : "✗";
+            let app2 = document.getElementById("app2").checked ? "✓" : "✗";
+            let sv2 = document.getElementById("sv2").checked ? "✓" : "✗";
+            let np4 = document.getElementById("np4").checked ? "✓" : "✗";
+            let np5 = document.getElementById("np5").checked ? "✓" : "✗";
+            let np6 = document.getElementById("np6").checked ? "✓" : "✗";
+            let np7 = document.getElementById("np7").checked ? "✓" : "✗";
+            let pro2 = document.getElementById("pro2").checked ? "✓" : "✗";
+            let at2 = document.getElementById("at2").checked ? "✓" : "✗";
+            let mt2 = document.getElementById("mt2").checked ? "✓" : "✗";
 
-                let selectedOrgans = [];
-                if (organDonor === "YES") {
-                    let organCheckboxes = document.querySelectorAll('input[name="organs"]:checked');
-                    organCheckboxes.forEach(function (checkbox) {
-                        selectedOrgans.push(checkbox.value);
-                    });
-                }
+            let ex3 = document.getElementById("ex3").checked ? "✓" : "✗";
+            let app3 = document.getElementById("app3").checked ? "✓" : "✗";
+            let sv3 = document.getElementById("sv3").checked ? "✓" : "✗";
+            let np8 = document.getElementById("np8").checked ? "✓" : "✗";
+            let pro3 = document.getElementById("pro3").checked ? "✓" : "✗";
+            let at3 = document.getElementById("at3").checked ? "✓" : "✗";
+            let mt3 = document.getElementById("mt3").checked ? "✓" : "✗";
 
-                let organList = selectedOrgans.length > 0 ? selectedOrgans.join(", ") : "None selected or not applicable";
+            let ex4 = document.getElementById("ex4").checked ? "✓" : "✗";
+            let app4 = document.getElementById("app4").checked ? "✓" : "✗";
+            let sv4 = document.getElementById("sv4").checked ? "✓" : "✗";
+            let np9 = document.getElementById("np9").checked ? "✓" : "✗";
+            let pro4 = document.getElementById("pro4").checked ? "✓" : "✗";
+            let at4 = document.getElementById("at4").checked ? "✓" : "✗";
+            let mt4 = document.getElementById("mt4").checked ? "✓" : "✗";
 
-                let toaCheckboxes = document.querySelectorAll('input[name="TOA"]:checked');
-                let toaValues = [];
+            let ex5 = document.getElementById("ex5").checked ? "✓" : "✗";
+            let app5 = document.getElementById("app5").checked ? "✓" : "✗";
+            let sv5 = document.getElementById("sv5").checked ? "✓" : "✗";
+            let np10 = document.getElementById("np10").checked ? "✓" : "✗";
+            let pro5 = document.getElementById("pro5").checked ? "✓" : "✗";
+            let at5 = document.getElementById("at5").checked ? "✓" : "✗";
+            let mt5 = document.getElementById("mt5").checked ? "✓" : "✗";
 
-                toaCheckboxes.forEach(function (checkbox) {
-                    toaValues.push(checkbox.value);
-                });
+            let ex6 = document.getElementById("ex6").checked ? "✓" : "✗";
+            let app6 = document.getElementById("app6").checked ? "✓" : "✗";
+            let sv6 = document.getElementById("sv6").checked ? "✓" : "✗";
+            let pro6 = document.getElementById("pro6").checked ? "✓" : "✗";
+            let at6 = document.getElementById("at6").checked ? "✓" : "✗";
+            let mt6 = document.getElementById("mt6").checked ? "✓" : "✗";
 
-                let toaResult = toaValues.length > 0 ? toaValues.join(", ") : "None selected";
+            let ex7 = document.getElementById("ex7").checked ? "✓" : "✗";
+            let app7 = document.getElementById("app7").checked ? "✓" : "✗";
+            let sv7 = document.getElementById("sv7").checked ? "✓" : "✗";
+            let pro7 = document.getElementById("pro7").checked ? "✓" : "✗";
+            let at7 = document.getElementById("at7").checked ? "✓" : "✗";
+            let mt7 = document.getElementById("mt7").checked ? "✓" : "✗";
 
-                let ex = document.getElementById("ex1").checked ? "✓" : "✗";
-                let app = document.getElementById("app1").checked ? "✓" : "✗";
-                let sv = document.getElementById("sv1").checked ? "✓" : "✗";
-                let np1 = document.getElementById("np1").checked ? "✓" : "✗";
-                let np2 = document.getElementById("np2").checked ? "✓" : "✗";
-                let np3 = document.getElementById("np3").checked ? "✓" : "✗";
-                let pro = document.getElementById("pro1").checked ? "✓" : "✗";
-                let at = document.getElementById("at1").checked ? "✓" : "✗";
-                let mt = document.getElementById("mt1").checked ? "✓" : "✗";
+            let ex8 = document.getElementById("ex8").checked ? "✓" : "✗";
+            let app8 = document.getElementById("app8").checked ? "✓" : "✗";
+            let sv8 = document.getElementById("sv8").checked ? "✓" : "✗";
+            let pro8 = document.getElementById("pro8").checked ? "✓" : "✗";
+            let at8 = document.getElementById("at8").checked ? "✓" : "✗";
+            let mt8 = document.getElementById("mt8").checked ? "✓" : "✗";
 
-                let ex2 = document.getElementById("ex2").checked ? "✓" : "✗";
-                let app2 = document.getElementById("app2").checked ? "✓" : "✗";
-                let sv2 = document.getElementById("sv2").checked ? "✓" : "✗";
-                let np4 = document.getElementById("np4").checked ? "✓" : "✗";
-                let np5 = document.getElementById("np5").checked ? "✓" : "✗";
-                let np6 = document.getElementById("np6").checked ? "✓" : "✗";
-                let np7 = document.getElementById("np7").checked ? "✓" : "✗";
-                let pro2 = document.getElementById("pro2").checked ? "✓" : "✗";
-                let at2 = document.getElementById("at2").checked ? "✓" : "✗";
-                let mt2 = document.getElementById("mt2").checked ? "✓" : "✗";
+            let ex9 = document.getElementById("ex9").checked ? "✓" : "✗";
+            let app9 = document.getElementById("app9").checked ? "✓" : "✗";
+            let sv9 = document.getElementById("sv9").checked ? "✓" : "✗";
+            let pro9 = document.getElementById("pro9").checked ? "✓" : "✗";
+            let at9 = document.getElementById("at9").checked ? "✓" : "✗";
+            let mt9 = document.getElementById("mt9").checked ? "✓" : "✗";
 
-                let ex3 = document.getElementById("ex3").checked ? "✓" : "✗";
-                let app3 = document.getElementById("app3").checked ? "✓" : "✗";
-                let sv3 = document.getElementById("sv3").checked ? "✓" : "✗";
-                let np8 = document.getElementById("np8").checked ? "✓" : "✗";
-                let pro3 = document.getElementById("pro3").checked ? "✓" : "✗";
-                let at3 = document.getElementById("at3").checked ? "✓" : "✗";
-                let mt3 = document.getElementById("mt3").checked ? "✓" : "✗";
+            let conditionCheckboxes = document.querySelectorAll('input[name="CONDITIONS"]:checked');
+            let conditionValues = [];
+            conditionCheckboxes.forEach(function (checkbox) {
+                conditionValues.push(checkbox.nextElementSibling.innerText || checkbox.value);
+            });
+            let conditionResult = conditionValues.length > 0 ? conditionValues.join(", ") : "None selected";
 
-                let ex4 = document.getElementById("ex4").checked ? "✓" : "✗";
-                let app4 = document.getElementById("app4").checked ? "✓" : "✗";
-                let sv4 = document.getElementById("sv4").checked ? "✓" : "✗";
-                let np9 = document.getElementById("np9").checked ? "✓" : "✗";
-                let pro4 = document.getElementById("pro4").checked ? "✓" : "✗";
-                let at4 = document.getElementById("at4").checked ? "✓" : "✗";
-                let mt4 = document.getElementById("mt4").checked ? "✓" : "✗";
+            let pn = document.getElementById("pn").value;
 
-                let ex5 = document.getElementById("ex5").checked ? "✓" : "✗";
-                let app5 = document.getElementById("app5").checked ? "✓" : "✗";
-                let sv5 = document.getElementById("sv5").checked ? "✓" : "✗";
-                let np10 = document.getElementById("np10").checked ? "✓" : "✗";
-                let pro5 = document.getElementById("pro5").checked ? "✓" : "✗";
-                let at5 = document.getElementById("at5").checked ? "✓" : "✗";
-                let mt5 = document.getElementById("mt5").checked ? "✓" : "✗";
+            let sigName = document.getElementById("sigName").value;
+            let sigImageInput = document.getElementById("sigImage");
+            let sigImageURL = sigImageInput.files.length > 0 ? URL.createObjectURL(sigImageInput.files[0]) : "";
 
-                let ex6 = document.getElementById("ex6").checked ? "✓" : "✗";
-                let app6 = document.getElementById("app6").checked ? "✓" : "✗";
-                let sv6 = document.getElementById("sv6").checked ? "✓" : "✗";
-                let pro6 = document.getElementById("pro6").checked ? "✓" : "✗";
-                let at6 = document.getElementById("at6").checked ? "✓" : "✗";
-                let mt6 = document.getElementById("mt6").checked ? "✓" : "✗";
+            let evaluatorName = document.getElementById("evaluatorName").value;
+            let evaluatorSigInput = document.getElementById("evaluatorSig");
+            let evaluatorSigURL = evaluatorSigInput.files.length > 0 ? URL.createObjectURL(evaluatorSigInput.files[0]) : "";
 
-                let ex7 = document.getElementById("ex7").checked ? "✓" : "✗";
-                let app7 = document.getElementById("app7").checked ? "✓" : "✗";
-                let sv7 = document.getElementById("sv7").checked ? "✓" : "✗";
-                let pro7 = document.getElementById("pro7").checked ? "✓" : "✗";
-                let at7 = document.getElementById("at7").checked ? "✓" : "✗";
-                let mt7 = document.getElementById("mt7").checked ? "✓" : "✗";
-
-                let ex8 = document.getElementById("ex8").checked ? "✓" : "✗";
-                let app8 = document.getElementById("app8").checked ? "✓" : "✗";
-                let sv8 = document.getElementById("sv8").checked ? "✓" : "✗";
-                let pro8 = document.getElementById("pro8").checked ? "✓" : "✗";
-                let at8 = document.getElementById("at8").checked ? "✓" : "✗";
-                let mt8 = document.getElementById("mt8").checked ? "✓" : "✗";
-
-                let ex9 = document.getElementById("ex9").checked ? "✓" : "✗";
-                let app9 = document.getElementById("app9").checked ? "✓" : "✗";
-                let sv9 = document.getElementById("sv9").checked ? "✓" : "✗";
-                let pro9 = document.getElementById("pro9").checked ? "✓" : "✗";
-                let at9 = document.getElementById("at9").checked ? "✓" : "✗";
-                let mt9 = document.getElementById("mt9").checked ? "✓" : "✗";
-
-                let conditionCheckboxes = document.querySelectorAll('input[name="CONDITIONS"]:checked');
-                let conditionValues = [];
-
-                conditionCheckboxes.forEach(function (checkbox) {
-                    conditionValues.push(checkbox.nextElementSibling.innerText || checkbox.value);
-                });
-
-                let conditionResult = conditionValues.length > 0 ? conditionValues.join(", ") : "None selected";
-
-                let pn = document.getElementById("pn").value;
-
-                let sigName = document.getElementById("sigName").value;
-                let sigImageInput = document.getElementById("sigImage");
-                let sigImageURL = sigImageInput.files.length > 0 ? URL.createObjectURL(sigImageInput.files[0]) : "";
-
-                let evaluatorName = document.getElementById("evaluatorName").value;
-                let evaluatorSigInput = document.getElementById("evaluatorSig");
-                let evaluatorSigURL = evaluatorSigInput.files.length > 0 ? URL.createObjectURL(evaluatorSigInput.files[0]) : "";
-
-
-                document.getElementById("outputArea").innerHTML +=  " <h1 style='text-align: center;'>Submitted Information</h1>" + 
-                "<table border='2' style='text-align: center;'>" +
-                "<tr>"+
-                    "<th colspan='10'>DISTRICT OFFICE:</th>" +
-                "</tr>" +
+            document.getElementById("outputArea").innerHTML = 
+                "<h1 style='text-align: center;'>Submitted Information</h1>" +
+                "<table border='2' class='table table-bordered' style='text-align: center;'>" +
+                "<tr><th colspan='10'>DISTRICT OFFICE:</th></tr>" +
+                "<tr><td colspan='10'>" + districtOffice + "</td></tr>" +
                 "<tr>" +
-                    "<td colspan='10'>" + districtOffice + "</td>"+          
-                "</tr>" + 
-                "<tr>"+
                     "<th colspan='2'>NAME:</th>" +
                     "<th colspan='2'>PRESENT ADDRESS:</th>" +
-                    "<th>TEL.NO. / CP NO.:</th>"+ 
-                    "<th colspan='2'>TIN:</th>"+
-                    "<th>NATIONALITY:</th>" + 
-                    "<th colspan='2'>SEX:</th>" + 
+                    "<th>TEL.NO. / CP NO.:</th>" +
+                    "<th colspan='2'>TIN:</th>" +
+                    "<th>NATIONALITY:</th>" +
+                    "<th colspan='2'>SEX:</th>" +
                 "</tr>" +
                 "<tr>" +
-                    "<td colspan='2'>" + name + "</td>"+
-                    "<td colspan='2'>" + address + "</td>"+
-                    "<td>" + no + "</td>"+
-                    "<td colspan='2'>" + tin + "</td>"+   
-                    "<td>" + nat + "</td>"+    
-                    "<td colspan='2'>" + sexValue + "</td>"+            
-                "</tr>" + 
-                "<tr>"+
-                    "<th colspan='2'>Birth Date:</th>" + 
-                    "<th>HEIGHT:</th>" + 
-                    "<th>WEIGHT:</th>" + 
-                    "<th colspan='2'>LICENSE NUMBER:</th>" + 
-                    "<th>CIVIL STATUS(CS):</th>" + 
-                    "<th colspan='3'>BIRTHPLACE:</th>" + 
+                    "<td colspan='2'>" + name + "</td>" +
+                    "<td colspan='2'>" + address + "</td>" +
+                    "<td>" + no + "</td>" +
+                    "<td colspan='2'>" + tin + "</td>" +
+                    "<td>" + nat + "</td>" +
+                    "<td colspan='2'>" + sexValue + "</td>" +
                 "</tr>" +
                 "<tr>" +
-                    "<td colspan='2'>" + bday + "</td>"+
-                    "<td>" + taas + "</td>"+
-                    "<td>" + bigat + "</td>"+
+                    "<th colspan='2'>Birth Date:</th>" +
+                    "<th>HEIGHT:</th>" +
+                    "<th>WEIGHT:</th>" +
+                    "<th colspan='2'>LICENSE NUMBER:</th>" +
+                    "<th>CIVIL STATUS(CS):</th>" +
+                    "<th colspan='3'>BIRTHPLACE:</th>" +
+                "</tr>" +
+                "<tr>" +
+                    "<td colspan='2'>" + bday + "</td>" +
+                    "<td>" + taas + "</td>" +
+                    "<td>" + bigat + "</td>" +
                     "<td colspan='2'>" + lnum + "</td>" +
-                    "<td>" + statuses + "</td>"+
-                    "<td colspan='3'>" + bplace + "</td>"+
-                "</tr>" + 
-                "<tr>"+
-                    "<th>FATHER'S NAME:</th>" + 
-                    "<th>MOTHER'S NAME:</th>" + 
-                    "<th>SPOUSE NAME:</th>" + 
-                    "<th>EMPLOYER'S BUSINESS NAME:</th>" + 
-                    "<th colspan='3'>TEL NO.:</th>" + 
-                    "<th colspan='3'>EYES COLOR:</th>" + 
+                    "<td>" + statuses + "</td>" +
+                    "<td colspan='3'>" + bplace + "</td>" +
                 "</tr>" +
                 "<tr>" +
-                    "<td>" + fname + "</td>"+
-                    "<td>" + mname + "</td>"+
-                    "<td>" + sname + "</td>"+
-                    "<td>" + ebname + "</td>"+
-                    "<td colspan='3'>" + tel + "</td>"+
-                    "<td colspan='3'>" + eye + "</td>"+
-                "</tr>" + 
-                "<tr>"+ 
-                    "<th>EMPLOYER'S BUSINESS ADDRESS:</th>" + 
-                    "<th>EMERGENCY CONTACT PERSON:</th>" + 
-                    "<th>EMERGENCY CONTACT ADDRESS:</th>" + 
-                    "<th>EMERGENCY CONTACT NO:</th>" + 
-                    "<th colspan='2'>AGANCY CODE:</th>" + 
-                    "<th colspan='2'>ISSUE DATE:</th>" + 
-                    "<th colspan='2'>EXPIRY DATE:</th>" + 
+                    "<th>FATHER'S NAME:</th>" +
+                    "<th>MOTHER'S NAME:</th>" +
+                    "<th>SPOUSE NAME:</th>" +
+                    "<th>EMPLOYER'S BUSINESS NAME:</th>" +
+                    "<th colspan='3'>TEL NO.:</th>" +
+                    "<th colspan='3'>EYES COLOR:</th>" +
                 "</tr>" +
-                 "<tr>" +
-                    "<td>" + eba + "</td>"+
-                    "<td>" + ecp + "</td>"+
-                    "<td>" + eca + "</td>"+
-                    "<td>" + ecn + "</td>"+
-                    "<td colspan='2'>" + ac + "</td>"+
-                    "<td colspan='2'>" + id + "</td>"+
-                    "<td colspan='2'>" + ed + "</td>"+
-                "</tr>" + 
+                "<tr>" +
+                    "<td>" + fname + "</td>" +
+                    "<td>" + mname + "</td>" +
+                    "<td>" + sname + "</td>" +
+                    "<td>" + ebname + "</td>" +
+                    "<td colspan='3'>" + tel + "</td>" +
+                    "<td colspan='3'>" + eye + "</td>" +
+                "</tr>" +
+                "<tr>" +
+                    "<th>EMPLOYER'S BUSINESS ADDRESS:</th>" +
+                    "<th>EMERGENCY CONTACT PERSON:</th>" +
+                    "<th>EMERGENCY CONTACT ADDRESS:</th>" +
+                    "<th>EMERGENCY CONTACT NO:</th>" +
+                    "<th colspan='2'>AGANCY CODE:</th>" +
+                    "<th colspan='2'>ISSUE DATE:</th>" +
+                    "<th colspan='2'>EXPIRY DATE:</th>" +
+                "</tr>" +
+                "<tr>" +
+                    "<td>" + eba + "</td>" +
+                    "<td>" + ecp + "</td>" +
+                    "<td>" + eca + "</td>" +
+                    "<td>" + ecn + "</td>" +
+                    "<td colspan='2'>" + ac + "</td>" +
+                    "<td colspan='2'>" + id + "</td>" +
+                    "<td colspan='2'>" + ed + "</td>" +
+                "</tr>" +
                 "<tr>" +
                     "<th colspan='2'>LICENSE TYPE SELECTED:</th>" +
                     "<th>INSTRUCTOR TYPE:</th>" +
@@ -971,114 +1114,83 @@
                     "<td colspan='3'>" + organDonor + "</td>" +
                 "</tr>" +
                 "<tr>" +
-                   
                     "<th colspan='3'>SELECTED ORGANS:</th>" +
                     "<th colspan='7'>TYPE OF APPLICATION SELECTED:</th>" +
                 "</tr>" +
                 "<tr>" +
-                   
                     "<td colspan='3'>" + organList + "</td>" +
                     "<td colspan='7'>" + toaResult + "</td>" +
                 "</tr>" +
                 "<tr>" +
-                    "<th rowspan=\"2\">EXISTING</th>" +
-                    "<th rowspan=\"2\">APPLIED</th>" +
-                    "<th colspan=\"3\" rowspan=\"2\">VEHICLE CATEGORY</th>" +
-                    "<th rowspan=\"2\">SV</th>" +
-                    "<th rowspan=\"2\">NON PRO</th>" +
-                    "<th rowspan=\"2\">PRO</th>" +
-                    "<th colspan=\"2\">CLUTCH TYPE</th>" +
+                    "<th rowspan='2'>EXISTING</th>" +
+                    "<th rowspan='2'>APPLIED</th>" +
+                    "<th colspan='3' rowspan='2'>VEHICLE CATEGORY</th>" +
+                    "<th rowspan='2'>SV</th>" +
+                    "<th rowspan='2'>NON PRO</th>" +
+                    "<th rowspan='2'>PRO</th>" +
+                    "<th colspan='2'>CLUTCH TYPE</th>" +
+                "</tr>" +
+                "<tr><th>AT</th><th>MT</th></tr>" +
+                "<tr>" +
+                    "<td style='text-align: center;'>" + ex + "</td>" +
+                    "<td style='text-align: center;'>" + app + "</td>" +
+                    "<td colspan='2'>LIGHT <br>A MOTORCYCLE <br>L1 Two wheels with a maximum design speed not exceeding 50 kph <br>L2 Three wheels with a maximum design speed not exceeding 50 kph <br>L3 Two wheels with a maximum design speed exceeding 50 kph</td>" +
+                    "<td><img src='Image/1.png' class='img-fluid' style='max-width:80px;'></td>" +
+                    "<td style='text-align: center;'>" + sv + "</td>" +
+                    "<td style='text-align: center;'>l1: " + np1 + "<br>l2: " + np2 + "<br>l3: " + np3 + "</td>" +
+                    "<td style='text-align: center;'>" + pro + "</td>" +
+                    "<td style='text-align: center;'>" + at + "</td>" +
+                    "<td style='text-align: center;'>" + mt + "</td>" +
                 "</tr>" +
                 "<tr>" +
-                    "<th>AT</th>" +
-                    "<th>MT</th>" +
+                    "<td style='text-align: center;'>" + ex2 + "</td>" +
+                    "<td style='text-align: center;'>" + app2 + "</td>" +
+                    "<td colspan='2'>A1 TRICYCLE <br>L4 Motorcycle with side cars with a maximum design speed exceeding 50 kph <br>L5 Three wheels symmetrically arranged with a maximum design speed exceeding 50 kph <br>L6 Four wheels whose unladen mass is not more than 350kg with maximum design speed not exceeding 45 kph <br>L7 Four wheels whose unladen mass is not more than 550kg with maximum design speed not exceeding 45 kph</td>" +
+                    "<td><img src='Image/2.png' class='img-fluid' style='max-width:80px;'></td>" +
+                    "<td style='text-align: center;'>" + sv2 + "</td>" +
+                    "<td style='text-align: center;'>l4: " + np4 + "<br>l5: " + np5 + "<br>l6: " + np6 + "<br>l7: " + np7 + "</td>" +
+                    "<td style='text-align: center;'>" + pro2 + "</td>" +
+                    "<td style='text-align: center;'>" + at2 + "</td>" +
+                    "<td style='text-align: center;'>" + mt2 + "</td>" +
                 "</tr>" +
                 "<tr>" +
-                    "<td style=\"text-align: center;\">" + ex + "</td>" +
-                    "<td style=\"text-align: center;\">" + app + "</td>" +
-                    "<td colspan=\"2\">" +
-                        "LIGHT <br>" +
-                        "A MOTORCYCLE <br>" +
-                        "L1 Two wheels with a maximum design speed not exceeding 50 kph <br>" +
-                        "L2 Three wheels with a maximum design speed not exceeding 50 kph <br>" +
-                        "L3 Two wheels with a maximum design speed exceeding 50 kph" +
-                    "</td>" +
-                    "<td> <img src='Image/1.png' </td>" +
-                    "<td style=\"text-align: center;\">" + sv + "</td>" +
-                    "<td style=\"text-align: center;\">l1: " + np1 + "<br>l2: " + np2 + "<br>l3: " + np3 + "</td>" +
-                    "<td style=\"text-align: center;\">" + pro + "</td>" +
-                    "<td style=\"text-align: center;\">" + at + "</td>" +
-                    "<td style=\"text-align: center;\">" + mt + "</td>" +
+                    "<td style='text-align: center;'>" + ex3 + "</td>" +
+                    "<td style='text-align: center;'>" + app3 + "</td>" +
+                    "<td colspan='2'>B M1 Vehicles used for the carriage of passengers and comprising not more than 8 seats in addition to the <br>driver's seat with GVW up to 5000kgs.</td>" +
+                    "<td><img src='Image/3.png' class='img-fluid' style='max-width:80px;'></td>" +
+                    "<td style='text-align: center;'>" + sv3 + "</td>" +
+                    "<td style='text-align: center;'>M1: " + np8 + "</td>" +
+                    "<td style='text-align: center;'>" + pro3 + "</td>" +
+                    "<td style='text-align: center;'>" + at3 + "</td>" +
+                    "<td style='text-align: center;'>" + mt3 + "</td>" +
                 "</tr>" +
                 "<tr>" +
-                    "<td style=\"text-align: center;\">" + ex2 + "</td>" +
-                    "<td style=\"text-align: center;\">" + app2 + "</td>" +
-                    "<td colspan=\"2\">" +
-                        "A1 TRICYCLE <br>" +
-                        "L4 Motorcycle with side cars with a maximum design speed exceeding 50 kph <br>" +
-                        "L5 Three wheels symmetrically arranged with a maximum design speed exceeding 50 kph <br>" +
-                        "L6 Four wheels whose unladen mass is not more than 350kg with maximum design speed not exceeding 45 kph <br>" +
-                        "L7 Four wheels whose unladen mass is not more than 550kg with maximum design speed not exceeding 45 kph" +
-                    "</td>" +
-                    "<td> <img src='Image/2.png'</td>" +
-                    "<td style=\"text-align: center;\">" + sv2 + "</td>" +
-                    "<td style=\"text-align: center;\">l4: " + np4 + "<br>l5: " + np5 + "<br>l6: " + np6 + "<br>l7: " + np7 + "</td>" +
-                    "<td style=\"text-align: center;\">" + pro2 + "</td>" +
-                    "<td style=\"text-align: center;\">" + at2 + "</td>" +
-                    "<td style=\"text-align: center;\">" + mt2 + "</td>" +
+                    "<td style='text-align: center;'>" + ex4 + "</td>" +
+                    "<td style='text-align: center;'>" + app4 + "</td>" +
+                    "<td colspan='2'>B1 M2 Vehicles used for the carriage of passengers, comprising more than 8 seats in addition to the driver's <br>seat with GVW up to 5000kgs</td>" +
+                    "<td><img src='Image/4.png' class='img-fluid' style='max-width:80px;'></td>" +
+                    "<td style='text-align: center;'>" + sv4 + "</td>" +
+                    "<td style='text-align: center;'>M2: " + np9 + "</td>" +
+                    "<td style='text-align: center;'>" + pro4 + "</td>" +
+                    "<td style='text-align: center;'>" + at4 + "</td>" +
+                    "<td style='text-align: center;'>" + mt4 + "</td>" +
                 "</tr>" +
                 "<tr>" +
-                    "<td style=\"text-align: center;\">" + ex3 + "</td>" +
-                    "<td style=\"text-align: center;\">" + app3 + "</td>" +
-                    "<td colspan=\"2\">" +
-                        "B M1 Vehicles used for the carriage of passengers and comprising not more than 8 seats in addition to the <br>" +
-                        "driver's seat with GVW up to 5000kgs." +
-                    "</td>" +
-                    "<td> <img src='Image/3.png'</td>" +
-                    "<td style=\"text-align: center;\">" + sv3 + "</td>" +
-                    "<td style=\"text-align: center;\">M1: " + np8 + "</td>" +
-                    "<td style=\"text-align: center;\">" + pro3 + "</td>" +
-                    "<td style=\"text-align: center;\">" + at3 + "</td>" +
-                    "<td style=\"text-align: center;\">" + mt3 + "</td>" +
+                    "<td style='text-align: center;'>" + ex5 + "</td>" +
+                    "<td style='text-align: center;'>" + app5 + "</td>" +
+                    "<td colspan='2'>B2 LIGHT COMMERCIAL VEHICLES <br>N1 Vehicles used for the carriage of goods and having a GVW up to 3500kgs.</td>" +
+                    "<td><img src='Image/5.png' class='img-fluid' style='max-width:80px;'></td>" +
+                    "<td style='text-align: center;'>" + sv5 + "</td>" +
+                    "<td style='text-align: center;'>N1: " + np10 + "</td>" +
+                    "<td style='text-align: center;'>" + pro5 + "</td>" +
+                    "<td style='text-align: center;'>" + at5 + "</td>" +
+                    "<td style='text-align: center;'>" + mt5 + "</td>" +
                 "</tr>" +
                 "<tr>" +
-                    "<td style=\"text-align: center;\">" + ex4 + "</td>" +
-                    "<td style=\"text-align: center;\">" + app4 + "</td>" +
-                    "<td colspan=\"2\">" +
-                        "B1 M2 Vehicles used for the carriage of passengers, comprising more than 8 seats in addition to the driver's <br>" +
-                        "seat with GVW up to 5000kgs" +
-                    "</td>" +
-                    "<td>+ <img src='Image/4.png'+</td>" +
-                    "<td style=\"text-align: center;\">" + sv4 + "</td>" +
-                    "<td style=\"text-align: center;\">M2: " + np9 + "</td>" +
-                    "<td style=\"text-align: center;\">" + pro4 + "</td>" +
-                    "<td style=\"text-align: center;\">" + at4 + "</td>" +
-                    "<td style=\"text-align: center;\">" + mt4 + "</td>" +
-                "</tr>" +
-                "<tr>" +
-                    "<td style=\"text-align: center;\">" + ex5 + "</td>" +
-                    "<td style=\"text-align: center;\">" + app5 + "</td>" +
-                    "<td colspan=\"2\">" +
-                        "B2 LIGHT COMMERCIAL VEHICLES <br>" +
-                        "N1 Vehicles used for the carriage of goods and having a GVW up to 3500kgs." +
-                    "</td>" +
-                    "<td> <img src='Image/5.png'</td>" +
-                    "<td style=\"text-align: center;\">" + sv5 + "</td>" +
-                    "<td style=\"text-align: center;\">N1: " + np10 + "</td>" +
-                    "<td style=\"text-align: center;\">" + pro5 + "</td>" +
-                    "<td style=\"text-align: center;\">" + at5 + "</td>" +
-                    "<td style=\"text-align: center;\">" + mt5 + "</td>" +
-                "</tr>" +
-                 "<tr>" +
                     "<td style='text-align: center;'>" + ex6 + "</td>" +
                     "<td style='text-align: center;'>" + app6 + "</td>" +
-                    "<td colspan='2'>" +
-                    "HEAVY <br>" +
-                    "C HEAVY COMMERCIAL VEHICLES <br>" +
-                    "N2 Vehicles used for the carriage of goods and having a maximum GVW exceeding 3500kgs but not exceeding 12000kgs <br>" +
-                    "N3 Vehicles used for the carriage of goods and having a maximum GVW exceeding 12000kgs." +
-                    "</td>" +
-                    "<td> <img src='Image/6.png'</td>" +
+                    "<td colspan='2'>HEAVY <br>C HEAVY COMMERCIAL VEHICLES <br>N2 Vehicles used for the carriage of goods and having a maximum GVW exceeding 3500kgs but not exceeding 12000kgs <br>N3 Vehicles used for the carriage of goods and having a maximum GVW exceeding 12000kgs.</td>" +
+                    "<td><img src='Image/6.png' class='img-fluid' style='max-width:80px;'></td>" +
                     "<td style='text-align: center;'>" + sv6 + "</td>" +
                     "<td></td>" +
                     "<td style='text-align: center;'>" + pro6 + "</td>" +
@@ -1088,12 +1200,8 @@
                 "<tr>" +
                     "<td style='text-align: center;'>" + ex7 + "</td>" +
                     "<td style='text-align: center;'>" + app7 + "</td>" +
-                    "<td colspan='2'>" +
-                    "D BUSES, COACHES and OTHER PASSENGER VEHICLES <br>" +
-                    "M3 Vehicles used for the carriage of passengers, comprising more than 8 seats in addition to the driver's seat <br>" +
-                    "and having a maximum GVW exceeding 5000kgs." +
-                    "</td>" +
-                    "<td> <img src='Image/7.png'</td>" +
+                    "<td colspan='2'>D BUSES, COACHES and OTHER PASSENGER VEHICLES <br>M3 Vehicles used for the carriage of passengers, comprising more than 8 seats in addition to the driver's seat <br>and having a maximum GVW exceeding 5000kgs.</td>" +
+                    "<td><img src='Image/7.png' class='img-fluid' style='max-width:80px;'></td>" +
                     "<td style='text-align: center;'>" + sv7 + "</td>" +
                     "<td></td>" +
                     "<td style='text-align: center;'>" + pro7 + "</td>" +
@@ -1103,12 +1211,8 @@
                 "<tr>" +
                     "<td style='text-align: center;'>" + ex8 + "</td>" +
                     "<td style='text-align: center;'>" + app8 + "</td>" +
-                    "<td colspan='2'>" +
-                    "BE ARTICULATED PASSENGER CARS - Vehicles with trailer GVW of no more than 3500kgs. <br>" +
-                    "O1 Trailers with a maximum GVW not exceeding 750kgs. <br>" +
-                    "O2 Trailers with a maximum GVW exceeding 750kgs, but not exceeding 3500kgs." +
-                    "</td>" +
-                    "<td> <img src='Image/8.png'</td>" +
+                    "<td colspan='2'>BE ARTICULATED PASSENGER CARS - Vehicles with trailer GVW of no more than 3500kgs. <br>O1 Trailers with a maximum GVW not exceeding 750kgs. <br>O2 Trailers with a maximum GVW exceeding 750kgs, but not exceeding 3500kgs.</td>" +
+                    "<td><img src='Image/8.png' class='img-fluid' style='max-width:80px;'></td>" +
                     "<td style='text-align: center;'>" + sv8 + "</td>" +
                     "<td></td>" +
                     "<td style='text-align: center;'>" + pro8 + "</td>" +
@@ -1118,12 +1222,8 @@
                 "<tr>" +
                     "<td style='text-align: center;'>" + ex9 + "</td>" +
                     "<td style='text-align: center;'>" + app9 + "</td>" +
-                    "<td colspan='2'>" +
-                    "CE HEAVY ARTICULATED VEHICLES - Articulated Commercial Vehicles with trailer GVW of more than 3500kgs <br>" +
-                    "O3 Trailers with a maximum GVW exceeding 3500kgs, but not exceeding 10000kgs. <br>" +
-                    "O4 Trailers with a maximum GVW exceeding 10000kgs." +
-                    "</td>" +
-                    "<td> <img src='Image/9.png'</td>" +
+                    "<td colspan='2'>CE HEAVY ARTICULATED VEHICLES - Articulated Commercial Vehicles with trailer GVW of more than 3500kgs <br>O3 Trailers with a maximum GVW exceeding 3500kgs, but not exceeding 10000kgs. <br>O4 Trailers with a maximum GVW exceeding 10000kgs.</td>" +
+                    "<td><img src='Image/9.png' class='img-fluid' style='max-width:80px;'></td>" +
                     "<td style='text-align: center;'>" + sv9 + "</td>" +
                     "<td></td>" +
                     "<td style='text-align: center;'>" + pro9 + "</td>" +
@@ -1139,17 +1239,15 @@
                 "<tr>" +
                     "<td colspan='2'>" + conditionResult + "</td>" +
                     "<td colspan='2'>" + pn + "</td>" +
-                    "<td colspan='2' style='text-align: center;'>" +
-                        "Printed Name: " + sigName + "<br><br>" +
+                    "<td colspan='2' style='text-align: center;'>Printed Name: " + sigName + "<br><br>" +
                         (sigImageURL ? "<img src='" + sigImageURL + "' alt='Signature Image' height='100'>" : "No signature uploaded") +
-                         "<td colspan='4' style='text-align: center;'>" +
-                        "Evaluator Name: " + evaluatorName + "<br><br>" +
-                        (evaluatorSigURL ? "<img src='" + evaluatorSigURL + "' alt='Evaluator Signature' height='100'>" : "No signature uploaded") +
                     "</td>" +
+                    "<td colspan='4' style='text-align: center;'>Evaluator Name: " + evaluatorName + "<br><br>" +
+                        (evaluatorSigURL ? "<img src='" + evaluatorSigURL + "' alt='Evaluator Signature' height='100'>" : "No signature uploaded") +
                     "</td>" +
                 "</tr>" +
                 "</table>";
-             }
-     </script>
+        }
+    </script>
 </body>
 </html>
