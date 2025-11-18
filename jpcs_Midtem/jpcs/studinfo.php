@@ -7,75 +7,7 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Information Management</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        table {
-            border-collapse: collapse;
-            margin: 20px auto;
-            width: 80%;
-        }
-        th, td {
-            border: 1px solid #333;
-            padding: 10px;
-            text-align: left;
-        }
-        th {
-            background-color: #2196F3;
-            color: white;
-        }
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
-        }
-        h1, h2, p {
-            text-align: center;
-        }
-        .message {
-            text-align: center;
-            padding: 10px;
-            margin: 10px auto;
-            width: 50%;
-            border-radius: 5px;
-        }
-        .success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        .error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        .btn {
-            padding: 5px 10px;
-            margin: 2px;
-            cursor: pointer;
-        }
-        .btn-delete {
-            background-color: #f44336;
-            color: white;
-            border: none;
-        }
-        .btn-edit {
-            background-color: #FF9800;
-            color: white;
-            border: none;
-        }
-        .search-box {
-            text-align: center;
-            margin: 20px;
-        }
-        input[type="text"], input[type="date"], input[type="submit"] {
-            padding: 8px;
-            margin: 5px;
-        }
-        input[type="text"] {
-            width: 300px;
-        }
-    </style>
+    <link rel="stylesheet" href="https://unpkg.com/boltcss/bolt.min.css">
 </head>
 <body>
     <h1>Student Information Management System</h1>
@@ -90,6 +22,9 @@ session_start();
         echo "<div class='message error'>" . $_SESSION['error'] . "</div>";
         unset($_SESSION['error']);
     }
+    
+    // Connect to database ONCE at the top
+    include_once 'connect.php';
     ?>
 
     <!-- CREATE FORM -->
@@ -111,6 +46,45 @@ session_start();
             <tr>
                 <td><strong>CP Number</strong></td>
                 <td><input type="text" name="cpnum" placeholder="Enter Contact Number" required></td>
+            </tr>
+            <!-- NEW: Address Fields -->
+            <tr>
+                <td><strong>Street</strong></td>
+                <td><input type="text" name="street" placeholder="Enter Street"></td>
+            </tr>
+            <tr>
+                <td><strong>Barangay</strong></td>
+                <td><input type="text" name="brgy" placeholder="Enter Barangay"></td>
+            </tr>
+            <tr>
+                <td><strong>Municipality</strong></td>
+                <td><input type="text" name="municipality" placeholder="Enter Municipality"></td>
+            </tr>
+            <tr>
+                <td><strong>Province</strong></td>
+                <td><input type="text" name="province" placeholder="Enter Province"></td>
+            </tr>
+            <!-- NEW: School Dropdown -->
+            <tr>
+                <td><strong>School</strong></td>
+                <td>
+                    <select name="school_id" required>
+                        <option value="">-- Select School --</option>
+                        <?php
+                        // Get schools for dropdown (connection is already open)
+                        $school_sql = "SELECT id, code, description FROM school ORDER BY description ASC";
+                        $school_result = $conn->query($school_sql);
+                        
+                        if ($school_result && $school_result->num_rows > 0) {
+                            while ($school = $school_result->fetch_assoc()) {
+                                echo "<option value='" . $school['id'] . "'>" . 
+                                     htmlspecialchars($school['code']) . " - " . 
+                                     htmlspecialchars($school['description']) . "</option>";
+                            }
+                        }
+                        ?>
+                    </select>
+                </td>
             </tr>
             <tr>
                 <td></td>
@@ -136,22 +110,32 @@ session_start();
     <!-- READ - Display Students -->
     <h2>List of Students</h2>
     <?php 
-    include_once 'connect.php';
-
+    // Use the same connection - DON'T include connect.php again
     if (isset($_POST['submit_search_student']) && !empty($_POST['search'])) {
         $search = $conn->real_escape_string($_POST['search']);
-        $sql = "SELECT * FROM studinfo
-                WHERE name LIKE '%$search%'
-                OR email LIKE '%$search%'
-                OR cpnumber LIKE '%$search%'
-                ORDER BY name ASC";
+        $sql = "SELECT s.*, 
+                       a.street, a.brgy, a.municipality, a.province,
+                       sc.code as school_code, sc.description as school_name
+                FROM studinfo s
+                LEFT JOIN address a ON s.address_id = a.id
+                LEFT JOIN school sc ON s.school_id = sc.id
+                WHERE s.name LIKE '%$search%'
+                OR s.email LIKE '%$search%'
+                OR s.cpnumber LIKE '%$search%'
+                ORDER BY s.name ASC";
     } else {
-        $sql = "SELECT * FROM studinfo ORDER BY name ASC";
+        $sql = "SELECT s.*, 
+                       a.street, a.brgy, a.municipality, a.province,
+                       sc.code as school_code, sc.description as school_name
+                FROM studinfo s
+                LEFT JOIN address a ON s.address_id = a.id
+                LEFT JOIN school sc ON s.school_id = sc.id
+                ORDER BY s.name ASC";
     }
 
     $res = $conn->query($sql);
 
-    if ($res->num_rows > 0) {
+    if ($res && $res->num_rows > 0) {
         echo "<table border='1'>
         <tr>
             <th>ID</th>
@@ -159,16 +143,34 @@ session_start();
             <th>Birthdate</th>
             <th>Email</th>
             <th>CP Number</th>
+            <th>Address</th>
+            <th>School</th>
             <th>Actions</th>
         </tr>";
         
         while ($row = $res->fetch_assoc()) {
+            // Build address string
+            $address_parts = array_filter([
+                $row['street'],
+                $row['brgy'],
+                $row['municipality'],
+                $row['province']
+            ]);
+            $address = !empty($address_parts) ? implode(', ', $address_parts) : 'N/A';
+            
+            // Build school string
+            $school = $row['school_code'] ? 
+                     htmlspecialchars($row['school_code']) . " - " . htmlspecialchars($row['school_name']) : 
+                     'N/A';
+            
             echo "<tr>
             <td>" . $row['id'] . "</td>
             <td>" . htmlspecialchars($row['name']) . "</td>     
-            <td>" . htmlspecialchars($row['birthdate']) . "</td>  
+            <td>" . htmlspecialchars($row['birthdate']) . "</td>    
             <td>" . htmlspecialchars($row['email']) . "</td>  
             <td>" . htmlspecialchars($row['cpnumber']) . "</td>
+            <td>" . htmlspecialchars($address) . "</td>
+            <td>" . $school . "</td>
             <td>
                 <form method='post' action='update_student.php' style='display:inline;'>
                     <input type='hidden' name='id' value='" . $row['id'] . "' />
@@ -188,6 +190,7 @@ session_start();
         echo "<p>No students found.</p>";
     }
     
+    // Close connection once lang sa dulo
     $conn->close();
     ?>
 

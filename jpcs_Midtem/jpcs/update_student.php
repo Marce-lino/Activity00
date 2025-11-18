@@ -2,10 +2,14 @@
 session_start();
 include_once 'connect.php';
 
-// Get student data
+// Get student data with address and school
 if (isset($_POST['id'])) {
     $id = (int)$_POST['id'];
-    $sql = "SELECT * FROM studinfo WHERE id = $id";
+    $sql = "SELECT s.*, 
+                   a.street, a.brgy, a.municipality, a.province
+            FROM studinfo s
+            LEFT JOIN address a ON s.address_id = a.id
+            WHERE s.id = $id";
     $result = $conn->query($sql);
     
     if ($result->num_rows > 0) {
@@ -26,51 +30,7 @@ if (isset($_POST['id'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update Student</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        table {
-            border-collapse: collapse;
-            margin: 20px auto;
-            width: 50%;
-        }
-        th, td {
-            border: 1px solid #333;
-            padding: 10px;
-            text-align: left;
-        }
-        th {
-            background-color: #2196F3;
-            color: white;
-        }
-        h1 {
-            text-align: center;
-        }
-        input[type="text"], input[type="date"], input[type="email"] {
-            width: 95%;
-            padding: 8px;
-        }
-        .btn {
-            padding: 10px 20px;
-            margin: 5px;
-            cursor: pointer;
-        }
-        .btn-update {
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-        }
-        .btn-cancel {
-            background-color: #f44336;
-            color: white;
-            border: none;
-        }
-        .button-container {
-            text-align: center;
-        }
-    </style>
+    <link rel="stylesheet" href="https://unpkg.com/boltcss/bolt.min.css">
 </head>
 <body>
     <h1>Update Student Information</h1>
@@ -112,6 +72,58 @@ if (isset($_POST['id'])) {
                     <input type="text" name="cpnum" 
                            value="<?php echo htmlspecialchars($student->cpnumber); ?>" 
                            required>
+                </td>
+            </tr>
+            <!-- Address Fields -->
+            <tr>
+                <td><strong>Street</strong></td>
+                <td>
+                    <input type="text" name="street" 
+                           value="<?php echo htmlspecialchars(isset($student->street) ? $student->street : ''); ?>" 
+                           placeholder="Enter Street">
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Barangay</strong></td>
+                <td>
+                    <input type="text" name="brgy" 
+                           value="<?php echo htmlspecialchars(isset($student->brgy) ? $student->brgy : ''); ?>" 
+                           placeholder="Enter Barangay">
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Municipality</strong></td>
+                <td>
+                    <input type="text" name="municipality" 
+                           value="<?php echo htmlspecialchars(isset($student->municipality) ? $student->municipality : ''); ?>" 
+                           placeholder="Enter Municipality">
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Province</strong></td>
+                <td>
+                    <input type="text" name="province" 
+                           value="<?php echo htmlspecialchars(isset($student->province) ? $student->province : ''); ?>" 
+                           placeholder="Enter Province">
+                </td>
+            </tr>
+            <!-- School Dropdown -->
+            <tr>
+                <td><strong>School</strong></td>
+                <td>
+                    <select name="school_id" required>
+                        <option value="">-- Select School --</option>
+                        <?php
+                        $school_sql = "SELECT id, code, description FROM school ORDER BY description ASC";
+                        $school_result = $conn->query($school_sql);
+                        while ($school = $school_result->fetch_assoc()) {
+                            $selected = ($student->school_id == $school['id']) ? 'selected' : '';
+                            echo "<option value='" . $school['id'] . "' $selected>" . 
+                                 htmlspecialchars($school['code']) . " - " . 
+                                 htmlspecialchars($school['description']) . "</option>";
+                        }
+                        ?>
+                    </select>
                 </td>
             </tr>
         </table>

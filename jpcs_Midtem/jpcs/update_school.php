@@ -26,51 +26,7 @@ if (isset($_POST['id'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update School</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        table {
-            border-collapse: collapse;
-            margin: 20px auto;
-            width: 50%;
-        }
-        th, td {
-            border: 1px solid #333;
-            padding: 10px;
-            text-align: left;
-        }
-        th {
-            background-color: #4CAF50;
-            color: white;
-        }
-        h1 {
-            text-align: center;
-        }
-        input[type="text"] {
-            width: 95%;
-            padding: 8px;
-        }
-        .btn {
-            padding: 10px 20px;
-            margin: 5px;
-            cursor: pointer;
-        }
-        .btn-update {
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-        }
-        .btn-cancel {
-            background-color: #f44336;
-            color: white;
-            border: none;
-        }
-        .button-container {
-            text-align: center;
-        }
-    </style>
+    <link rel="stylesheet" href="https://unpkg.com/boltcss/bolt.min.css">
 </head>
 <body>
     <h1>Update School Information</h1>

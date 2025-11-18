@@ -7,72 +7,7 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>School Management</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        table {
-            border-collapse: collapse;
-            margin: 20px auto;
-            width: 80%;
-        }
-        th, td {
-            border: 1px solid #333;
-            padding: 10px;
-            text-align: left;
-        }
-        th {
-            background-color: #4CAF50;
-            color: white;
-        }
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
-        }
-        h1, p {
-            text-align: center;
-        }
-        .message {
-            text-align: center;
-            padding: 10px;
-            margin: 10px auto;
-            width: 50%;
-            border-radius: 5px;
-        }
-        .success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        .error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        .btn {
-            padding: 5px 10px;
-            margin: 2px;
-            cursor: pointer;
-        }
-        .btn-delete {
-            background-color: #f44336;
-            color: white;
-            border: none;
-        }
-        .btn-edit {
-            background-color: #2196F3;
-            color: white;
-            border: none;
-        }
-        .search-box {
-            text-align: center;
-            margin: 20px;
-        }
-        input[type="text"], input[type="submit"] {
-            padding: 8px;
-            margin: 5px;
-        }
-    </style>
+   <link rel="stylesheet" href="https://unpkg.com/boltcss/bolt.min.css">
 </head>
 <body>
     <h1>School Management System</h1>
@@ -90,7 +25,7 @@ session_start();
     ?>
 
     <!-- CREATE FORM -->
-    <h2 style="text-align: center;">Add New School</h2>
+    <h2>Add New School</h2>
     <form action="process.php" method="post">
         <table border="1">
             <tr>
@@ -127,7 +62,7 @@ session_start();
     </div>
 
     <!-- READ - Display Schools -->
-    <h2 style="text-align: center;">List of Schools</h2>
+    <h2>List of Schools</h2>
     <?php
     include_once 'connect.php';
 
